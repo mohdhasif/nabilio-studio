@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
-import { AirVent, Car, Coffee } from "lucide-react";
+import { AirVent, Armchair, Car, Coffee } from "lucide-react";
 
-export type PortfolioCategory = "Automotive" | "Home Services" | "Food & Beverage";
+export type PortfolioCategory = "Automotive" | "Home Services" | "Food & Beverage" | "Architecture & Interiors";
 
 export type ConceptProject = {
   slug: string;
@@ -17,7 +17,12 @@ export type ConceptProject = {
 
 export const CONCEPT_LABEL = "Concept Project — Demonstration Only";
 
-export const portfolioCategories: PortfolioCategory[] = ["Automotive", "Home Services", "Food & Beverage"];
+export const portfolioCategories: PortfolioCategory[] = [
+  "Automotive",
+  "Home Services",
+  "Food & Beverage",
+  "Architecture & Interiors",
+];
 
 /**
  * Demonstration projects created to show design and development capability.
@@ -30,7 +35,11 @@ export const conceptProjects: ConceptProject[] = [
     category: "Automotive",
     description:
       "Torquevale Motorworks, a fictional car service workshop. A multi-page website with a clear service menu and a structured WhatsApp quotation enquiry that captures the car, mileage and symptoms up front.",
-    highlights: ["Service menu with clear descriptions", "WhatsApp quotation enquiry form", "Workshop hours and location"],
+    highlights: [
+      "Service menu with clear descriptions",
+      "WhatsApp quotation enquiry form",
+      "Workshop hours and location",
+    ],
     demoUrl: "/demos/torquevale",
     icon: Car,
   },
@@ -53,5 +62,15 @@ export const conceptProjects: ConceptProject[] = [
     highlights: ["Filterable menu with sample prices", "Featured drinks and brand story", "Location and opening hours"],
     demoUrl: "/demos/maison-brew",
     icon: Coffee,
+  },
+  {
+    slug: "architecture-interior-studio",
+    title: "Architecture & Interior Studio",
+    category: "Architecture & Interiors",
+    description:
+      "Halaman Studio, a fictional architecture and interior studio. A cinematic single-page website with scroll-driven storytelling: a hero photo that opens up as you scroll, a pinned sideways project gallery and stacking service cards.",
+    highlights: ["Scroll-driven hero and text reveals", "Pinned horizontal project gallery", "Reduced-motion friendly"],
+    demoUrl: "/demos/halaman",
+    icon: Armchair,
   },
 ];

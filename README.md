@@ -22,6 +22,7 @@ Portfolio demo:
 | Torquevale Motorworks (automotive)        | `/demos/torquevale`  | Fictional workshop: home, services, workshop, appointment pages                                  |
 | CoolNest Aircond Services (home services) | `/demos/coolnest`    | Fictional aircond company: services, how it works, coverage, gallery, WhatsApp quotation enquiry |
 | Maison Brew (food & beverage)             | `/demos/maison-brew` | Fictional café: home, menu (filterable, sample MYR prices), our story, visit us                  |
+| Halaman Studio (architecture & interiors) | `/demos/halaman`     | Fictional studio: single-page, scroll-driven "cinematic" showcase (see below)                    |
 
 Also included: per-page metadata and Open Graph images, `sitemap.xml`, `robots.txt`, web manifest, schema.org structured
 data, a custom 404 page, an error page and basic security headers.
@@ -123,6 +124,12 @@ gallery uses Pexels photos captioned as illustrative; sources are in `src/demos/
 Maison Brew uses Unsplash photography (Unsplash License), optimised and stored in `src/demos/maison-brew/images/`
 and served through `next/image` with blur placeholders. Sources are listed in `src/demos/maison-brew/images/CREDITS.md`.
 
+Halaman Studio is a single page that demonstrates scroll-driven design with Motion: a hero photo that opens from a
+framed card to full-bleed, a word-by-word text reveal, count-up figures, a pinned horizontal project gallery (large
+screens; a swipeable strip elsewhere), stacking sticky service cards, a scroll-filled process line and a parallax
+photo. With `prefers-reduced-motion` every effect is replaced by a static layout. Photos are from Unsplash; sources are
+in `src/demos/halaman/images/CREDITS.md`.
+
 ## Brand assets
 
 The official logo kit (Concept C, the geometric N) is in `public/brand/`. `public/brand/README.md` explains each file. The
@@ -159,6 +166,7 @@ src/
     demos/torquevale/     automotive demo routes
     demos/coolnest/       aircond demo routes
     demos/maison-brew/    café demo routes
+    demos/halaman/        architecture & interiors demo route
   assets/og-fonts/        fonts for the generated Open Graph images
   components/
     brand/                Logo, GeometricMark
@@ -171,7 +179,7 @@ src/
     ui/                   Button, Card, Container, Section, SectionHeading, Eyebrow
   config/site.ts          site settings
   content/                editable content
-  demos/<name>/           demo content and components (torquevale, coolnest, maison-brew)
+  demos/<name>/           demo content and components (torquevale, coolnest, maison-brew, halaman)
   lib/                    metadata, structured data, OG image and class helpers
 public/brand/             official logo kit
 ```

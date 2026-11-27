@@ -123,6 +123,38 @@
   --font-mb-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
+/*
+ * Halaman Studio — fictional architecture & interiors demo (/demos/halaman).
+ * Limestone and charcoal with a clay accent; showcases scroll-driven motion.
+ */
+@theme {
+  --color-hl-stone: #f1ede6;
+  --color-hl-paper: #f8f6f2;
+  --color-hl-ink: #161513;
+  --color-hl-charcoal: #1f1d1a;
+  --color-hl-line: #d9d2c6;
+  --color-hl-muted: #645e55;
+  --color-hl-faint: #8a8277;
+  --color-hl-clay: #9c4a26;
+  --color-hl-on-ink: #ece7df;
+  --color-hl-on-ink-muted: #a8a196;
+  --color-hl-clay-light: #e09a72;
+
+  --animate-hl-marquee: hl-marquee 32s linear infinite;
+
+  @keyframes hl-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Inline so the fonts resolve inside the demo layout, where the variables are defined. */
+@theme inline {
+  --font-hl-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-hl-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
 /* Muted text resolves per surface (see --muted-text below); the brand value is #64748B. */
 @theme inline {
   --color-muted: var(--muted-text);
@@ -214,6 +246,19 @@
   .mb-theme ::selection {
     background-color: var(--color-mb-latte);
     color: var(--color-mb-espresso);
+  }
+
+  /* Halaman demo surface */
+  .hl-theme :is(h1, h2, h3, h4) {
+    font-family: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+  }
+  .hl-theme :focus-visible {
+    outline-color: var(--color-hl-clay);
+  }
+  .hl-theme ::selection {
+    background-color: var(--color-hl-ink);
+    color: var(--color-hl-stone);
   }
 
   @media (prefers-reduced-motion: reduce) {
