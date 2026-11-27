@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll } from "motion/react";
 import { approach } from "../content";
-import { REDUCED_MOTION, useMediaQuery } from "./useMediaQuery";
+import { REDUCED_MOTION, useMediaQuery } from "@/demos/shared/useMediaQuery";
 
 /** Four-stage process; a clay line fills alongside the steps as the section scrolls past. */
 export function ApproachSteps() {

@@ -1,7 +1,8 @@
 import type { LucideIcon } from "lucide-react";
-import { AirVent, Armchair, Car, Coffee } from "lucide-react";
+import { AirVent, Armchair, Car, CarFront, Coffee, Hamburger, Shirt, UtensilsCrossed } from "lucide-react";
 
-export type PortfolioCategory = "Automotive" | "Home Services" | "Food & Beverage" | "Architecture & Interiors";
+export type PortfolioCategory =
+  "Automotive" | "Home Services" | "Food & Beverage" | "Architecture & Interiors" | "Retail & Fashion";
 
 export type ConceptProject = {
   slug: string;
@@ -22,6 +23,7 @@ export const portfolioCategories: PortfolioCategory[] = [
   "Home Services",
   "Food & Beverage",
   "Architecture & Interiors",
+  "Retail & Fashion",
 ];
 
 /**
@@ -72,5 +74,45 @@ export const conceptProjects: ConceptProject[] = [
     highlights: ["Scroll-driven hero and text reveals", "Pinned horizontal project gallery", "Reduced-motion friendly"],
     demoUrl: "/demos/halaman",
     icon: Armchair,
+  },
+  {
+    slug: "italian-restaurant",
+    title: "Italian Restaurant",
+    category: "Food & Beverage",
+    description:
+      "Osteria Lumi, a fictional Italian restaurant. A moody, cinematic page that walks you into the dining room as you scroll, with a menu explorer that swaps the dish photo as you browse each course.",
+    highlights: ["Scroll 'walk-in' hero", "Interactive menu with photo swap", "Private dining reveal"],
+    demoUrl: "/demos/osteria-lumi",
+    icon: UtensilsCrossed,
+  },
+  {
+    slug: "car-detailing-studio",
+    title: "Car Detailing Studio",
+    category: "Automotive",
+    description:
+      "Noir Auto Studio, a fictional detailing studio. The car emerges from darkness under a spotlight as you scroll, followed by packages and a draggable before/after comparison.",
+    highlights: ["Spotlight reveal and light sweep", "Before/after comparison slider", "Package pricing"],
+    demoUrl: "/demos/noir-auto",
+    icon: CarFront,
+  },
+  {
+    slug: "smash-burger-shop",
+    title: "Smash Burger Shop",
+    category: "Food & Beverage",
+    description:
+      "Bara Burger Co., a fictional burger shop. A bold, loud page with a hand-drawn burger that explodes layer by layer on scroll, a menu lineup and a combo box that opens as you reach it.",
+    highlights: ["Exploding burger on scroll", "Custom SVG illustrations", "Menu lineup with prices"],
+    demoUrl: "/demos/bara-burger",
+    icon: Hamburger,
+  },
+  {
+    slug: "streetwear-try-the-look",
+    title: "Streetwear Shop",
+    category: "Retail & Fashion",
+    description:
+      "Benang, a fictional streetwear label. An interactive 'try the look' shop: browse outfits on illustrated models, see every piece with a bundle price, and change colours live.",
+    highlights: ["Look carousel", "Live colour customiser", "Bundle pricing and demo bag"],
+    demoUrl: "/demos/benang",
+    icon: Shirt,
   },
 ];

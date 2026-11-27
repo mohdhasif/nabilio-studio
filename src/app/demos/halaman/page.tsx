@@ -5,7 +5,7 @@ import { Faq } from "@/demos/halaman/components/Faq";
 import { HeroZoom } from "@/demos/halaman/components/HeroZoom";
 import { Marquee } from "@/demos/halaman/components/Marquee";
 import { ParallaxQuote } from "@/demos/halaman/components/ParallaxQuote";
-import { ScrollRevealText } from "@/demos/halaman/components/ScrollRevealText";
+import { ScrollRevealText } from "@/demos/shared/ScrollRevealText";
 import { ServicesStack } from "@/demos/halaman/components/ServicesStack";
 import { WorkGallery } from "@/demos/halaman/components/WorkGallery";
 import { BASE, figures, intro } from "@/demos/halaman/content";
@@ -29,6 +29,8 @@ export default function HalamanHome() {
         </h2>
         <ScrollRevealText
           text={intro}
+          from="#8a8277"
+          to="#161513"
           className="mt-6 max-w-5xl text-[clamp(1.75rem,1.1rem+2.6vw,3.5rem)] leading-[1.12] font-medium tracking-[-0.03em]"
         />
         <dl className="mt-16 grid gap-10 border-t border-hl-line pt-10 sm:grid-cols-3">

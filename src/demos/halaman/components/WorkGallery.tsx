@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useScroll, useTransform } from "motion/react";
 import { projects } from "../content";
-import { useMediaQuery } from "./useMediaQuery";
+import { useMediaQuery } from "@/demos/shared/useMediaQuery";
 
 const PIN_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 

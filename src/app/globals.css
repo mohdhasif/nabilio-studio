@@ -155,6 +155,56 @@
   --font-hl-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 }
 
+/*
+ * Four more fictional demos, one per "2026 web design" style:
+ *  ol- Osteria Lumi (fine dining)      na- Noir Auto Studio (car detailing)
+ *  bb- Bara Burger Co. (smash burgers) bn- Benang (streetwear)
+ */
+@theme {
+  --color-ol-night: #24090e;
+  --color-ol-wine: #4a1119;
+  --color-ol-cream: #f4ece0;
+  --color-ol-paper: #faf5ee;
+  --color-ol-muted: #6e5752;
+  --color-ol-rose: #e8a48f;
+  --color-ol-rose-deep: #a3412b;
+  --color-ol-on-night-muted: #c9b3ab;
+
+  --color-na-black: #0b0b0c;
+  --color-na-panel: #151517;
+  --color-na-line: #2a2a2e;
+  --color-na-text: #f2f2f0;
+  --color-na-muted: #9b9ba1;
+  --color-na-gold: #d9c7a3;
+
+  --color-bb-char: #16110f;
+  --color-bb-cream: #f7efe1;
+  --color-bb-red: #c8231b;
+  --color-bb-mustard: #f4b41a;
+  --color-bb-muted: #6b5d52;
+  --color-bb-on-char-muted: #b9aea0;
+
+  --color-bn-bg: #f4f4f2;
+  --color-bn-ink: #121212;
+  --color-bn-muted: #66666b;
+  --color-bn-line: #dedede;
+  --color-bn-lilac: #dcd3f7;
+
+  --animate-bb-bob: bb-bob 4s ease-in-out infinite;
+
+  @keyframes bb-bob {
+    50% {
+      transform: translateY(-10px) rotate(-1.5deg);
+    }
+  }
+}
+
+@theme inline {
+  --font-ol-serif: var(--font-bodoni), ui-serif, Georgia, serif;
+  --font-na-display: var(--font-archivo), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-bb-display: var(--font-anton), Impact, ui-sans-serif, sans-serif;
+}
+
 /* Muted text resolves per surface (see --muted-text below); the brand value is #64748B. */
 @theme inline {
   --color-muted: var(--muted-text);

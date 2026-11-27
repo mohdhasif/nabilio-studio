@@ -17,12 +17,16 @@ _Crafting Digital Excellence._
 
 Portfolio demo:
 
-| Demo                                      | Path                 | Notes                                                                                            |
-| ----------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------ |
-| Torquevale Motorworks (automotive)        | `/demos/torquevale`  | Fictional workshop: home, services, workshop, appointment pages                                  |
-| CoolNest Aircond Services (home services) | `/demos/coolnest`    | Fictional aircond company: services, how it works, coverage, gallery, WhatsApp quotation enquiry |
-| Maison Brew (food & beverage)             | `/demos/maison-brew` | Fictional café: home, menu (filterable, sample MYR prices), our story, visit us                  |
-| Halaman Studio (architecture & interiors) | `/demos/halaman`     | Fictional studio: single-page, scroll-driven "cinematic" showcase (see below)                    |
+| Demo                                      | Path                  | Notes                                                                                            |
+| ----------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------ |
+| Torquevale Motorworks (automotive)        | `/demos/torquevale`   | Fictional workshop: home, services, workshop, appointment pages                                  |
+| CoolNest Aircond Services (home services) | `/demos/coolnest`     | Fictional aircond company: services, how it works, coverage, gallery, WhatsApp quotation enquiry |
+| Maison Brew (food & beverage)             | `/demos/maison-brew`  | Fictional café: home, menu (filterable, sample MYR prices), our story, visit us                  |
+| Halaman Studio (architecture & interiors) | `/demos/halaman`      | Fictional studio: single-page, scroll-driven "cinematic" showcase (see below)                    |
+| Osteria Lumi (fine dining)                | `/demos/osteria-lumi` | Fictional Italian restaurant: scroll "walk-in" hero, menu explorer with photo swap               |
+| Noir Auto Studio (car detailing)          | `/demos/noir-auto`    | Fictional detailing studio: spotlight reveal on scroll, packages, before/after slider            |
+| Bara Burger Co. (smash burgers)           | `/demos/bara-burger`  | Fictional burger shop: SVG burger that explodes layer by layer on scroll, lineup, combo box      |
+| Benang (streetwear)                       | `/demos/benang`       | Fictional label: interactive "try the look" carousel, bundle price, live colour customiser       |
 
 Also included: per-page metadata and Open Graph images, `sitemap.xml`, `robots.txt`, web manifest, schema.org structured
 data, a custom 404 page, an error page and basic security headers.
@@ -130,6 +134,12 @@ screens; a swipeable strip elsewhere), stacking sticky service cards, a scroll-f
 photo. With `prefers-reduced-motion` every effect is replaced by a static layout. Photos are from Unsplash; sources are
 in `src/demos/halaman/images/CREDITS.md`.
 
+The four demos above each recreate one 2026 web design style (pinned scroll scenes, scroll-scrubbed reveals,
+interactive product views) with original names, copy and artwork. Bara Burger and Benang use hand-drawn SVG
+illustrations; Osteria Lumi and Noir Auto use Unsplash photos (sources in each demo's `images/CREDITS.md`). Shared
+pieces live in `src/demos/shared/` (`DemoNotice`, `ScrollRevealText`, `useMediaQuery`). Every scroll effect falls back
+to a static layout with `prefers-reduced-motion`.
+
 ## Brand assets
 
 The official logo kit (Concept C, the geometric N) is in `public/brand/`. `public/brand/README.md` explains each file. The
@@ -167,6 +177,10 @@ src/
     demos/coolnest/       aircond demo routes
     demos/maison-brew/    café demo routes
     demos/halaman/        architecture & interiors demo route
+    demos/osteria-lumi/   restaurant demo route
+    demos/noir-auto/      car detailing demo route
+    demos/bara-burger/    burger shop demo route
+    demos/benang/         streetwear "try the look" demo route
   assets/og-fonts/        fonts for the generated Open Graph images
   components/
     brand/                Logo, GeometricMark
@@ -179,7 +193,7 @@ src/
     ui/                   Button, Card, Container, Section, SectionHeading, Eyebrow
   config/site.ts          site settings
   content/                editable content
-  demos/<name>/           demo content and components (torquevale, coolnest, maison-brew, halaman)
+  demos/<name>/           demo content and components (torquevale, coolnest, maison-brew, halaman, osteria-lumi, noir-auto, bara-burger, benang; shared helpers in shared/)
   lib/                    metadata, structured data, OG image and class helpers
 public/brand/             official logo kit
 ```

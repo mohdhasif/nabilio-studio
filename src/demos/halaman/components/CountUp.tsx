@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { animate, motion, useInView, useMotionValue, useTransform } from "motion/react";
-import { REDUCED_MOTION, useMediaQuery } from "./useMediaQuery";
+import { REDUCED_MOTION, useMediaQuery } from "@/demos/shared/useMediaQuery";
 
 /** Counts from zero to `value` the first time it scrolls into view. */
 export function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {

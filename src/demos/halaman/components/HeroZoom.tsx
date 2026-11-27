@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionStyle } from "motion/react";
 import { ArrowDown } from "lucide-react";
 import { brand, photos } from "../content";
-import { REDUCED_MOTION, useMediaQuery } from "./useMediaQuery";
+import { REDUCED_MOTION, useMediaQuery } from "@/demos/shared/useMediaQuery";
 
 /**
  * Pinned hero: the photo starts as a framed card under the wordmark and opens to full-bleed

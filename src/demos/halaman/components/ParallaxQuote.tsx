@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { photos } from "../content";
-import { REDUCED_MOTION, useMediaQuery } from "./useMediaQuery";
+import { REDUCED_MOTION, useMediaQuery } from "@/demos/shared/useMediaQuery";
 
 /** Full-width photo that drifts slower than the page, under a short design principle. */
 export function ParallaxQuote() {
