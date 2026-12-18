@@ -1,3 +1,4 @@
+import { ModelScene } from "@/components/interactive/ModelScene";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, ShieldCheck, Sparkles, Timer } from "lucide-react";
@@ -83,7 +84,7 @@ export default function CoolNestHome() {
           </div>
           <FadeIn delay={0.2} className="relative mx-auto w-full max-w-md lg:max-w-none">
             <div className="rounded-[2rem] border border-cn-line bg-white/70 p-4 shadow-[0_30px_60px_-30px_rgba(12,43,60,0.35)] backdrop-blur sm:p-6">
-              <AirconIllustration className="w-full" />
+              <ModelScene kind="aircon" label="Interactive 3D air conditioner and airflow" fallback={<AirconIllustration className="w-full" />} />
             </div>
           </FadeIn>
         </div>

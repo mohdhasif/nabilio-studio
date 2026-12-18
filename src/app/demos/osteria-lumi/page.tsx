@@ -1,3 +1,4 @@
+import { ModelScene } from "@/components/interactive/ModelScene";
 import type { Metadata } from "next";
 import { MenuExplorer } from "@/demos/osteria-lumi/components/MenuExplorer";
 import { OlHero } from "@/demos/osteria-lumi/components/OlHero";
@@ -18,8 +19,8 @@ export default function OsteriaLumiHome() {
       <OlHero />
 
       <section id="story" aria-labelledby="ol-story" className="scroll-mt-14 bg-ol-paper text-ol-night">
-        <div className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 sm:py-36">
-          <h2 id="ol-story" className="text-xs tracking-[0.3em] text-ol-rose-deep uppercase">
+        <div className="model-intro-grid mx-auto max-w-site px-5 py-20 sm:px-8 sm:py-24">
+          <div><h2 id="ol-story" className="text-xs tracking-[0.3em] text-ol-rose-deep uppercase">
             Our story
           </h2>
           <ScrollRevealText
@@ -28,6 +29,7 @@ export default function OsteriaLumiHome() {
             to="#24090e"
             className="mt-8 font-ol-serif text-[clamp(1.9rem,1.2rem+2.6vw,3.5rem)] leading-[1.15]"
           />
+          </div><ModelScene kind="pizza" label="Interactive 3D wood-fired pizza concept" />
         </div>
       </section>
 
