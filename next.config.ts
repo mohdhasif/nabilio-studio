@@ -19,6 +19,17 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  rewrites() {
+    // Torquevale home is a self-contained scroll-driven 3D page served from /public.
+    // Sub-pages (/services, /workshop, /appointment) stay as normal Next.js routes.
+    return {
+      beforeFiles: [
+        { source: "/demos/torquevale", destination: "/demos/torquevale-3d/index.html" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
