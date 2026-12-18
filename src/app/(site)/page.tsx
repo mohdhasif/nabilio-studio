@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
-import { CallToAction } from "@/components/home/CallToAction";
-import { Hero } from "@/components/home/Hero";
-import { Process } from "@/components/home/Process";
-import { SelectedWork } from "@/components/home/SelectedWork";
-import { ServicesOverview } from "@/components/home/ServicesOverview";
-import { TrustIntro } from "@/components/home/TrustIntro";
-import { WhyUs } from "@/components/home/WhyUs";
+import { JourneyHome } from "@/components/immersive/JourneyHome";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 import { businessSchema, websiteSchema } from "@/lib/structured-data";
@@ -22,13 +16,7 @@ export default function HomePage() {
     <>
       <JsonLd data={businessSchema()} />
       <JsonLd data={websiteSchema()} />
-      <Hero />
-      <TrustIntro />
-      <ServicesOverview />
-      <SelectedWork />
-      <Process />
-      <WhyUs />
-      <CallToAction />
+      <JourneyHome />
     </>
   );
 }
