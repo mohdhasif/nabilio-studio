@@ -1,4 +1,4 @@
-import { ModelScene } from "@/components/interactive/ModelScene";
+import { LiquidWorkshop } from "@/demos/torquevale/components/LiquidWorkshop";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ClipboardCheck, MessageCircle, ShieldCheck, Timer } from "lucide-react";
@@ -40,14 +40,14 @@ export default function TorquevaleHome() {
         <div aria-hidden className="absolute bottom-0 left-0 -z-10 h-1 w-1/3 bg-tv-accent" />
 
         <div className="mx-auto max-w-site px-5 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28 lg:pt-24 lg:pb-28">
-          <div className="model-intro-grid"><div className="max-w-2xl">
+          <div className="tv-hero-grid"><div className="max-w-2xl">
             <FadeIn>
               <p className="font-tv-display text-sm font-semibold tracking-[0.3em] text-tv-accent uppercase">
                 Automotive service centre · Kuala Lumpur
               </p>
             </FadeIn>
             <FadeIn delay={0.08}>
-              <h1 className="mt-5 text-6xl leading-[0.9] font-bold tracking-tight uppercase sm:text-7xl lg:text-8xl">
+              <h1 className="mt-5 text-6xl leading-[0.9] font-bold tracking-tight uppercase sm:text-7xl lg:text-7xl xl:text-8xl">
                 Precision servicing.
                 <span className="block text-tv-accent">Straight answers.</span>
               </h1>
@@ -73,7 +73,7 @@ export default function TorquevaleHome() {
               </p>
             </FadeIn>
           </div>
-          <ModelScene kind="wheel" label="Interactive 3D alloy wheel" className="model-dark" />
+          <LiquidWorkshop />
           </div>
 
           <FadeIn delay={0.32}>
