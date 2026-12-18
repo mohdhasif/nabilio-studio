@@ -29,7 +29,7 @@ export function ServicesOverview() {
       <ul className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {services.map((s, i) => (
           <Reveal as="li" key={s.slug} delay={i * 0.06}>
-            <Card interactive className="group relative flex h-full flex-col">
+            <Card interactive className="studio-service-card group relative flex h-full flex-col">
               <span className="flex size-12 items-center justify-center rounded-xl border border-gold/40 text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-gold">
                 <s.icon className="size-5" strokeWidth={1.75} aria-hidden />
               </span>

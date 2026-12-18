@@ -46,7 +46,7 @@ export function ConceptProjectCard({ project, onDark = false, detailed = false, 
   return (
     <article
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-card border transition-[border-color,transform,box-shadow] duration-300 ease-out-soft hover:-translate-y-1",
+        "studio-project-card group flex h-full flex-col overflow-hidden rounded-card border transition-[border-color,transform,box-shadow] duration-300 ease-out-soft hover:-translate-y-1",
         onDark
           ? "border-navy-line bg-navy-raised/40 hover:border-gold/50"
           : "border-line bg-white hover:border-gold/60 hover:shadow-[0_18px_40px_-24px_rgba(20,36,59,0.35)]",
@@ -56,7 +56,7 @@ export function ConceptProjectCard({ project, onDark = false, detailed = false, 
         <SiteMockup
           icon={project.icon}
           address={`concept-${project.slug}.demo`}
-          className="transition-transform duration-500 ease-out-soft group-hover:scale-[1.015]"
+          className="studio-project-preview transition-transform duration-500 ease-out-soft"
         />
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
