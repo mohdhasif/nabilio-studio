@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torquevale Motorworks</title>
+<meta name="claude:search" content="Laman bengkel kereta demo di Kuala Lumpur yang diceritakan melalui skrol. Kereta 3D bergerak, menjadi lut sinar dan zoom ke enjin, dashboard, brek dan tayar mengikut skrol, dengan teks beranimasi. Di hujung, pengunjung boleh memutar kereta, memilih sedan, SUV atau MPV, dan menekan komponen. Gelap, biru laut dengan aksen oren.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: bengkel gelap biru laut, kereta putih perak di atas turntable, aksen oren untuk tindakan, sian untuk X-ray.
+     Susun atur: teks + senarai servis di kiri, pentas 3D melekat di kanan. */
+  --bg:#07111F; --panel:#0D1B2F; --line:#22364F; --text:#EAF0F8; --mute:#A3B4CA;
+  --accent:#FF7A2F; --xray:#4FD1FF; --ink:#0B0F17;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'Barlow',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--body)}
+a{color:inherit} h1,h2,h3,p,ul,ol{margin:0} ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--xray);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.navwrap{position:fixed;top:0;left:0;right:0;z-index:60;background:linear-gradient(rgba(7,17,31,.96),rgba(7,17,31,.6) 72%,rgba(7,17,31,0))}
+.demo{background:#101f35;border-bottom:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center;padding:8px 16px}
+.nav{max-width:1320px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font:700 26px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;display:block}
+.brand small{display:block;font:600 12px/1.2 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.nav ul{display:flex;gap:28px}
+.nav ul a{text-decoration:none;color:var(--mute);font-weight:500;padding:10px 2px}
+.nav ul a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--accent);color:var(--ink);font:600 16px/1 var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#ff9150;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{background:#13253d}
+@media (max-width:760px){.nav ul{display:none}.nav .btn{min-height:44px;padding:0 18px}}
+</style>
+<header class="navwrap">
+<div class="demo">Laman demo oleh Nabilio Studio. Perniagaan, alamat dan nombor telefon di sini adalah rekaan.</div>
+<div class="nav">
+  <a class="brand" href="#atas" aria-label="Torquevale Motorworks">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" fill="none" stroke="#FF7A2F" stroke-width="2.5"/><circle cx="19" cy="19" r="6" fill="#FF7A2F"/><path d="M19 2v9M19 27v9M2 19h9M27 19h9" stroke="#EAF0F8" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <span><b>Torquevale</b><small>Motorworks</small></span>
+  </a>
+  <nav aria-label="Utama"><ul>
+    <li><a href="#cuba">Cuba sendiri</a></li>
+    <li><a href="#cara">Cara hantar</a></li>
+    <li><a href="#hubungi">Waktu</a></li>
+  </ul></nav>
+  <a class="btn" data-wa="Salam, saya nak minta sebut harga percuma." href="https://wa.me/60000000000">Sebut harga percuma</a>
+</div>
+</header>
+
+<style>
+.hero{max-width:1320px;margin:0 auto;padding:24px 24px 72px;display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);grid-template-areas:"copy stage" "svc stage";grid-template-rows:auto 1fr;column-gap:36px;row-gap:28px}
+.copy{grid-area:copy}
+.eyebrow{font:600 13px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+h1,.h1l{font:700 clamp(46px,6.4vw,92px)/.92 var(--display);text-transform:uppercase;letter-spacing:.005em;text-wrap:balance}
+.lead{margin-top:20px;color:var(--mute);font-size:19px;max-width:44ch}
+.copy .btn{margin-top:26px}
+.svc{grid-area:svc;border-bottom:1px solid var(--line);align-self:start}
+.svc li{border-top:1px solid var(--line)}
+.row{width:100%;display:grid;grid-template-columns:48px 1fr 24px;align-items:center;gap:8px;padding:16px 4px;background:none;border:0;color:var(--text);text-align:left;cursor:pointer;font:inherit;min-height:64px}
+.row:hover{background:#0f2037}
+.row .num{font:700 22px/1 var(--display);color:var(--accent);letter-spacing:.06em}
+.row .t{font:700 26px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.row .t small{display:block;margin-top:4px;font:400 15px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--mute)}
+.chev{width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);justify-self:center;transition:transform .2s}
+.row[aria-expanded="true"] .chev{transform:rotate(-135deg)}
+.svc li.on{background:linear-gradient(90deg,#0f2037,transparent)}
+.svc li.on .num{color:var(--xray)}
+.more{padding:0 4px 22px 56px}
+.more p{color:var(--text);max-width:46ch}
+.more ul{margin:14px 0 18px;display:grid;gap:8px}
+.more li{border:0;padding-left:22px;position:relative;color:var(--mute);font-size:16px}
+.more li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:2px;background:var(--xray)}
+.more .btn{min-height:44px;font-size:15px}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;grid-template-areas:"copy" "stage" "svc";grid-template-rows:auto;row-gap:24px;padding-bottom:56px}
+  .lead{font-size:18px}
+}
+</style>
+<main id="atas">
+
+<style>
+.story{position:relative;height:700vh;height:700svh}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 60% 50%,#18365a 0%,#0c1a2f 55%,#08121f 100%)}
+.stick canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panel{position:absolute;z-index:3;top:50%;width:min(520px,calc(100% - 48px));transform:translateY(calc(-50% + var(--d,0) * -26px));padding:28px 30px 30px;border-radius:20px;background:rgba(7,17,31,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #1b2f48}
+.panel.l{left:max(24px,6vw)}
+.panel.r{right:max(76px,7vw)}
+.panel.c{left:0;right:0;margin:0 auto;top:auto;bottom:11vh;text-align:center;transform:translateY(calc(var(--d,0) * -26px))}
+.panel.hero{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;width:min(660px,calc(100% - 48px))}
+.panel .num{font:700 20px/1 var(--display);letter-spacing:.16em;color:var(--accent)}
+.panel h2{margin:12px 0 12px;font:700 clamp(36px,4.4vw,60px)/.95 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.panel p{color:var(--mute)}
+.panel .lead{font-size:19px;max-width:40ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1px solid #2a4263;border-radius:999px;padding:6px 14px;font-size:14px;color:var(--text);background:rgba(15,32,55,.7)}
+.panel.c .btn{margin-top:20px}
+.hero-cta{margin-top:26px}
+.cue{margin-top:30px;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mute)}
+.cue i{display:block;width:2px;height:44px;background:linear-gradient(var(--accent),transparent);transform-origin:50% 0;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-right:.24em}
+.w>span{display:inline-block}
+.js .panel{opacity:0;pointer-events:none;transition:opacity .45s}
+.js .panel.on{opacity:1;pointer-events:auto}
+.js .panel .w>span{transform:translateY(118%);transition:transform .35s ease-in}
+.js .panel.on .w>span{transform:none;transition:transform .95s cubic-bezier(.16,.84,.24,1);transition-delay:calc(var(--i) * 80ms + 120ms)}
+.js .panel .fx{opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s}
+.js .panel.on .fx{opacity:1;transform:none;transition:opacity .8s,transform .9s cubic-bezier(.16,.84,.24,1);transition-delay:calc(var(--j,0) * 110ms + 520ms)}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .95s cubic-bezier(.16,.84,.24,1)}
+.js .rv.in{opacity:1;transform:none}
+.rail{position:absolute;z-index:4;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column}
+.rail button{width:44px;height:30px;border:0;background:none;cursor:pointer;position:relative;padding:0}
+.rail button::before{content:"";position:absolute;right:16px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;border:2px solid var(--mute);transition:all .3s}
+.rail button.on::before{background:var(--accent);border-color:var(--accent);transform:scale(1.35)}
+.prog{position:absolute;z-index:5;left:0;right:0;bottom:0;height:4px;background:rgba(34,54,79,.6)}
+.prog i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.band{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;background:var(--bg)}
+.track{display:flex;width:max-content;will-change:transform;font:700 clamp(64px,11vw,160px)/1 var(--display);text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px #3a5273}
+.track span{padding-right:.4em}.track b{color:var(--accent);-webkit-text-stroke:0}
+@media (max-width:820px){
+  .panel{top:auto;bottom:calc(30px + env(safe-area-inset-bottom));left:16px;right:16px;width:auto;transform:none;padding:20px 22px 22px}
+  .panel.l,.panel.r{left:16px;right:16px}
+  .panel.hero{top:112px;bottom:auto}
+  .panel.c{left:16px;right:16px;margin:0;bottom:calc(30px + env(safe-area-inset-bottom))}
+  .panel .lead{font-size:17px}
+  .panel h2{font-size:clamp(32px,9vw,46px)}
+  .rail{display:none}
+}
+</style>
+<section class="story" id="story" aria-label="Cerita Torquevale">
+  <div class="stick" id="storyStick">
+    <div class="panel hero l">
+      <p class="eyebrow fx" style="--j:0">Bengkel kereta · Kuala Lumpur</p>
+      <h1 id="judul" class="split">Servis tepat. Jawapan jujur.</h1>
+      <p class="lead fx" style="--j:1;margin-top:18px">Skrol ke bawah. Kereta ini akan terbuka dan menunjukkan apa yang kami periksa sebelum kami sentuh kereta anda.</p>
+      <div class="hero-cta fx" style="--j:2"><a class="btn" data-wa="Salam, saya nak minta sebut harga percuma." href="https://wa.me/60000000000">Dapatkan sebut harga percuma</a></div>
+      <p class="cue fx" style="--j:3"><i></i>Skrol untuk mula</p>
+    </div>
+    <div class="panel l">
+      <p class="num fx" style="--j:0">01 / 04</p>
+      <h2 class="split">Periksa dahulu</h2>
+      <p class="fx" style="--j:1">Sebelum apa-apa dicadangkan, kami buka bonet dan semak sendiri: minyak, penapis, bateri dan air penyejuk.</p>
+      <div class="chips fx" style="--j:2"><span>Minyak enjin</span><span>Penapis</span><span>Bateri</span><span>Air penyejuk</span></div>
+    </div>
+    <div class="panel r">
+      <p class="num fx" style="--j:0">02 / 04</p>
+      <h2 class="split">Sebut harga dahulu</h2>
+      <p class="fx" style="--j:1">Kami imbas komputer kereta, sahkan puncanya, kemudian hantar anggaran bertulis. Tiada kerja bermula tanpa persetujuan anda.</p>
+      <div class="chips fx" style="--j:2"><span>Imbasan OBD</span><span>Anggaran bertulis</span><span>Anda lulus dahulu</span></div>
+    </div>
+    <div class="panel l">
+      <p class="num fx" style="--j:0">03 / 04</p>
+      <h2 class="split">Tunjuk dan terang</h2>
+      <p class="fx" style="--j:1">Cakera dan pad diukur dan ditunjukkan kepada anda. Bahagian yang rosak diterangkan dengan bahasa yang mudah.</p>
+      <div class="chips fx" style="--j:2"><span>Cakera brek</span><span>Pad dan kaliper</span><span>Gambar sebelum ganti</span></div>
+    </div>
+    <div class="panel r">
+      <p class="num fx" style="--j:0">04 / 04</p>
+      <h2 class="split">Sentiasa dimaklumkan</h2>
+      <p class="fx" style="--j:1">Dari tayar masuk bengkel hingga penjajaran selesai, kemajuan dikhabarkan melalui WhatsApp. Anda tak perlu telefon bertanya.</p>
+      <div class="chips fx" style="--j:2"><span>Tayar</span><span>Imbangan</span><span>Penjajaran</span><span>Kemas kini WhatsApp</span></div>
+    </div>
+    <div class="panel c">
+      <h2 class="split">Sekarang giliran anda</h2>
+      <p class="fx" style="--j:0">Putar kereta ini sendiri dan tekan mana-mana bahagian.</p>
+      <a class="btn fx" style="--j:1" href="#cuba">Cuba sendiri</a>
+    </div>
+    <div class="rail" id="rail"></div>
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  </div>
+</section>
+<div class="band" aria-hidden="true"><div class="track" id="track"><span>Periksa dahulu <b>/</b></span><span>Sebut harga <b>/</b></span><span>Tunjuk dan terang <b>/</b></span><span>Sentiasa dimaklumkan <b>/</b></span><span>Periksa dahulu <b>/</b></span><span>Sebut harga <b>/</b></span><span>Tunjuk dan terang <b>/</b></span><span>Sentiasa dimaklumkan <b>/</b></span></div></div>
+
+<section class="hero" id="cuba" aria-labelledby="judul2">
+  <div class="copy">
+    <p class="eyebrow">Cuba sendiri</p>
+    <h2 class="h1l" id="judul2">Putar. Tekan. Lihat.</h2>
+    <p class="lead">Seret kereta, tekan titik oren untuk servis dan titik biru untuk komponen. Gunakan + dan − untuk zoom.</p>
+    <a class="btn" data-wa="Salam, saya nak minta sebut harga percuma." href="https://wa.me/60000000000">Dapatkan sebut harga percuma</a>
+  </div>
+
+  <ol class="svc" id="svcList"></ol>
+
+  <style>
+  .stage{grid-area:stage;position:sticky;top:112px;align-self:start;height:min(80vh,780px);min-height:540px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 55% 48%,#18365a 0%,#0c1a2f 55%,#08121f 100%)}
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline-offset:-4px}
+  .stage canvas:active{cursor:grabbing}
+  #hotspots{position:absolute;inset:0;pointer-events:none}
+  .hs{position:absolute;left:0;top:0;width:0;height:0;border:0;background:none;padding:0;pointer-events:auto;cursor:pointer;transition:opacity .25s;will-change:transform}
+  .hs::before{content:"";position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%}
+  .hs .dot{position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--ink);font:700 16px/32px var(--display);text-align:center;box-shadow:0 0 0 4px rgba(255,122,47,.3)}
+  .hs .dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--accent);animation:ping 2.2s ease-out infinite}
+  .hs .lbl{position:absolute;left:26px;top:-15px;white-space:nowrap;padding:6px 11px;border-radius:8px;background:rgba(7,17,31,.86);border:1px solid var(--line);font:600 14px/1.2 var(--body);color:var(--text)}
+  .hs.off{opacity:0;pointer-events:none}
+  .hs.dim{opacity:.4}
+  .hs.on .dot{background:var(--xray);box-shadow:0 0 0 4px rgba(79,209,255,.3)}
+  .hs.on .dot::after{border-color:var(--xray)}
+  @keyframes ping{from{transform:scale(.85);opacity:.9}to{transform:scale(1.9);opacity:0}}
+  .tools,.types{position:absolute;top:14px;display:flex;gap:8px}
+  .tools{right:14px}.types{left:14px}
+  .tools button,.types button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(7,17,31,.78);color:var(--text);font:600 14px/1 var(--body);cursor:pointer;backdrop-filter:blur(6px)}
+  .tools button:hover,.types button:hover{background:#13253d}
+  .tools button[aria-pressed="true"]{background:var(--xray);color:var(--ink);border-color:var(--xray)}
+  .types button[aria-pressed="true"]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+  .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:14px;color:var(--mute);background:rgba(7,17,31,.7);padding:8px 16px;border-radius:999px;white-space:nowrap;transition:opacity .4s}
+  .hint.gone{opacity:0}
+.tools{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 28px)}
+  #zin,#zout{min-width:44px;padding:0;font-size:20px}
+  .sp{position:absolute;left:0;top:0;width:0;height:0;border:0;background:none;padding:0;pointer-events:auto;cursor:pointer;transition:opacity .25s;will-change:transform}
+  .sp[hidden]{display:none}
+  .sp::before{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%}
+  .sp .dot{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--xray);border:3px solid #07111F;box-shadow:0 0 0 2px var(--xray)}
+  .sp .lbl{display:none;position:absolute;left:16px;top:-15px;white-space:nowrap;padding:6px 11px;border-radius:8px;background:rgba(7,17,31,.9);border:1px solid var(--line);font:600 14px/1.2 var(--body);color:var(--text)}
+  .sp:hover .lbl,.sp:focus-visible .lbl,.sp.on .lbl{display:block}
+  .sp.on .dot{background:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+  .sp.off{opacity:0;pointer-events:none}
+  .info{position:absolute;left:14px;bottom:62px;max-width:min(330px,calc(100% - 28px));background:rgba(7,17,31,.92);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  .info h3{font:700 21px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;color:var(--xray)}
+  .info p{margin-top:4px;font-size:15px;line-height:1.45;color:var(--text)}
+  .h1l{font-size:clamp(42px,5.2vw,76px)}#cuba{padding-top:96px}
+  .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:32px;color:var(--mute)}
+  .nogl .fb{display:flex}.nogl canvas,.nogl #hotspots,.nogl .info,.nogl .tools,.nogl .types,.nogl .hint{display:none}
+  @media (max-width:600px){.tools{top:66px}}
+  @media (max-width:980px){.stage{position:relative;top:0;height:min(62vh,520px);min-height:420px}.hs .lbl{display:none}.hs.on .lbl{display:block}.hint{font-size:13px}}
+  </style>
+  <div class="stage" id="stage">
+    <canvas id="gl" tabindex="0" role="img" aria-label="Model 3D kereta. Seret untuk memutar, atau guna anak panah kiri dan kanan."></canvas>
+    <div id="hotspots">
+      <button class="hs" data-k="servis" aria-label="Servis Berkala"><span class="dot">1</span><span class="lbl">Servis Berkala</span></button>
+      <button class="hs" data-k="diag" aria-label="Diagnostik Enjin"><span class="dot">2</span><span class="lbl">Diagnostik Enjin</span></button>
+      <button class="hs" data-k="brek" aria-label="Servis Brek"><span class="dot">3</span><span class="lbl">Servis Brek</span></button>
+      <button class="hs" data-k="tayar" aria-label="Tayar dan Penjajaran"><span class="dot">4</span><span class="lbl">Tayar dan Penjajaran</span></button>
+    </div>
+    <div class="types" role="group" aria-label="Jenis kereta">
+      <button type="button" data-type="sedan" aria-pressed="true">Sedan</button>
+      <button type="button" data-type="suv" aria-pressed="false">SUV</button>
+      <button type="button" data-type="mpv" aria-pressed="false">MPV</button>
+    </div>
+    <div class="tools">
+      <button type="button" id="zin" aria-label="Dekatkan">+</button>
+      <button type="button" id="zout" aria-label="Jauhkan">&minus;</button>
+      <button type="button" id="xrayBtn" aria-pressed="false">X-ray</button>
+      <button type="button" id="resetBtn">Pandangan asal</button>
+    </div>
+    <div class="info" id="info" hidden aria-live="polite"><h3></h3><p></p></div>
+    <p class="hint" id="hint">Seret untuk putar · Tekan titik untuk lihat servis</p>
+    <div class="fb"><p>Paparan 3D tidak dapat dimuatkan pada peranti ini. Senarai servis di sebelah masih boleh digunakan.</p></div>
+  </div>
+</section>
+
+<style>
+.sec{max-width:1320px;margin:0 auto;padding:72px 24px;border-top:1px solid var(--line)}
+.sec h2{font:700 clamp(36px,4.6vw,60px)/.95 var(--display);text-transform:uppercase;text-wrap:balance;max-width:16ch}
+.sec .sub{margin-top:14px;color:var(--mute);max-width:52ch}
+.grid{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card .n{font:700 18px/1 var(--display);color:var(--accent);letter-spacing:.1em}
+.card h3{margin-top:14px;font:700 26px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.card p{margin-top:10px;color:var(--mute);font-size:16px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sec{padding:56px 24px}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+<style>
+.steps{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{padding:24px 24px 24px 0;border-top:2px solid var(--line);position:relative}
+.steps li::before{content:"";position:absolute;left:0;top:-2px;width:56px;height:2px;background:var(--accent)}
+.steps h3{font:700 24px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.steps p{margin-top:8px;color:var(--mute);font-size:16px}
+.steps .btn{margin-top:36px}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="cara" aria-labelledby="cara-h">
+  <h2 id="cara-h">Hantar pertanyaan dalam empat langkah</h2>
+  <ol class="steps">
+    <li><h3>Pilih servis</h3><p>Tekan titik pada kereta di atas atau pilih daripada senarai.</p></li>
+    <li><h3>Terangkan kereta anda</h3><p>Model, tahun dan masalah yang anda perasan. Gambar pun boleh.</p></li>
+    <li><h3>Hantar melalui WhatsApp</h3><p>Butang servis akan membuka WhatsApp dengan mesej sedia ditulis.</p></li>
+    <li><h3>Terima anggaran</h3><p>Kami balas dengan anggaran dan cadangan masa untuk anda datang.</p></li>
+  </ol>
+  <a class="btn" style="margin-top:36px" data-wa="Salam, saya nak minta sebut harga percuma." href="https://wa.me/60000000000">Mulakan di WhatsApp</a>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.hours{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:8px 24px}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.hours div:last-child{border-bottom:0}
+.hours dt{color:var(--mute)} .hours dd{margin:0;font-weight:600;text-align:right}
+.hours dl{margin:0}
+.addr{margin-top:28px;color:var(--mute);font-style:normal;line-height:1.7}
+.addr b{color:var(--text)}
+.contact .btn{margin-top:26px}
+@media (max-width:860px){.contact{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="sec" id="hubungi" aria-labelledby="hubungi-h">
+  <div class="contact">
+    <div>
+      <h2 id="hubungi-h">Kereta anda perlu dilihat?</h2>
+      <p class="sub">Hantar mesej, kami balas dengan anggaran. Tiada bayaran untuk sebut harga.</p>
+      <address class="addr"><b>Torquevale Motorworks (demo)</b><br>No. 0, Jalan Contoh 1, Taman Demo<br>00000 Kuala Lumpur<br>03-0000 0000 · service@torquevale.example</address>
+      <a class="btn" data-wa="Salam, saya nak minta sebut harga percuma." href="https://wa.me/60000000000">Dapatkan sebut harga percuma</a>
+    </div>
+    <dl class="hours">
+      <div><dt>Isnin hingga Jumaat</dt><dd>8.30 pagi – 6.00 petang</dd></div>
+      <div><dt>Sabtu</dt><dd>8.30 pagi – 1.00 tengah hari</dd></div>
+      <div><dt>Ahad dan cuti umum</dt><dd>Tutup</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 24px 40px;text-align:center;color:var(--mute);font-size:14px}
+footer a{color:var(--text)}
+</style>
+<footer>Torquevale Motorworks ialah perniagaan rekaan. Laman demo oleh <a href="https://nabilio-studio.vercel.app">Nabilio Studio</a>.</footer>
+
+<script src="/demos/torquevale-3d/vendor/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+var WA_NUMBER='60000000000'; /* nombor contoh, tukar apabila laman ini guna perniagaan sebenar */
+var DATA={
+  servis:{name:'Servis Berkala',short:'Minyak enjin, penapis, cecair',desc:'Kami buka bonet dan periksa dahulu, kemudian tukar apa yang perlu sahaja. Anda nampak apa yang diganti.',pts:['Minyak enjin dan penapis','Cecair brek, penyejuk dan wiper','Semakan bateri, tali dan hos']},
+  diag:{name:'Diagnostik Enjin',short:'Lampu amaran menyala? Kami cari puncanya',desc:'Kami baca kod kesalahan dahulu, kemudian sahkan puncanya sebelum mencadangkan pembaikan.',pts:['Imbasan OBD dan ECU','Ujian bunyi, getaran dan prestasi','Laporan bertulis dengan anggaran']},
+  brek:{name:'Servis Brek',short:'Pad, cakera dan minyak brek',desc:'Ketebalan pad dan cakera diukur dan ditunjukkan kepada anda sebelum sebarang penggantian.',pts:['Semak dan ganti pad brek','Ukur cakera, ganti jika perlu','Tukar minyak brek']},
+  tayar:{name:'Tayar dan Penjajaran',short:'Tayar, imbangan roda, penjajaran',desc:'Kereta tarik ke satu sisi atau stereng bergetar? Kami semak tayar dan sudut roda anda.',pts:['Tukar dan baiki tayar','Imbangan roda','Penjajaran roda']}
+};
+var KEYS=['servis','diag','brek','tayar'];
+var selected=null, xray=false, carType='sedan', typeChosen=false, changeType=function(){}, zoomBy=function(){}, curPart=null, PART_LIST=[];
+var TYPE_LABEL={sedan:'sedan',suv:'SUV',mpv:'MPV'};
+var stage=document.getElementById('stage'), canvas=document.getElementById('gl');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+var list=document.getElementById('svcList');
+function wa(msg){if(typeChosen)msg+=' Kereta saya jenis '+TYPE_LABEL[carType]+'.';return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg);}
+function refreshLinks(){document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.getAttribute('data-wa'));});}
+
+/* ---------- senarai servis ---------- */
+KEYS.forEach(function(k,i){
+  var d=DATA[k], li=document.createElement('li');
+  li.dataset.k=k;
+  li.innerHTML='<button type="button" class="row" aria-expanded="false" aria-controls="p-'+k+'"><span class="num">0'+(i+1)+'</span><span class="t">'+d.name+'<small>'+d.short+'</small></span><span class="chev" aria-hidden="true"></span></button>'+
+    '<div class="more" id="p-'+k+'" hidden><p>'+d.desc+'</p><ul>'+d.pts.map(function(p){return '<li>'+p+'</li>';}).join('')+'</ul><a class="btn" href="#" data-wa="Salam, saya nak tanya harga '+d.name+'.">Tanya harga '+d.name.toLowerCase()+'</a></div>';
+  list.appendChild(li);
+  li.querySelector('.row').addEventListener('click',function(){select(k,true);});
+});
+refreshLinks();
+var hs={};
+document.querySelectorAll('.hs').forEach(function(b){hs[b.dataset.k]=b;b.addEventListener('click',function(){select(b.dataset.k,false);});});
+
+
+/* ---------- komponen yang boleh di-zoom ---------- */
+var UP=[0,1,0], SIDE=[0,0,1];
+var PARTS={
+  servis:[
+    {id:'cap',t:'Minyak enjin',d:'Paras dan warna minyak disemak, kemudian ditukar ikut jarak atau masa.',p:[1.4,0.92,0.25],n:UP,th:0.9,ph:0.85,r:1.7},
+    {id:'oil',t:'Penapis minyak',d:'Ditukar bersama minyak enjin. Penapis lama menyimpan kotoran.',p:[1.7,0.5,-0.2],n:UP,th:1.0,ph:1.0,r:1.8},
+    {id:'air',t:'Penapis udara',d:'Penapis yang tersumbat menyebabkan enjin kurang bertenaga. Diperiksa dan diganti jika kotor.',p:[0.95,0.7,0.5],n:UP,th:1.2,ph:0.9,r:1.8},
+    {id:'bat',t:'Bateri',d:'Voltan diuji dan terminal berkarat dibersihkan.',p:[1.75,0.8,0.45],n:UP,th:0.8,ph:0.85,r:1.7},
+    {id:'cool',t:'Air penyejuk',d:'Paras dan keadaan air penyejuk disemak supaya enjin tidak terlalu panas.',p:[1.75,0.82,-0.5],n:UP,th:0.5,ph:0.9,r:1.8}
+  ],
+  diag:[
+    {id:'obd',t:'Port OBD',d:'Alat imbasan disambung di sini untuk membaca kod kesalahan dari komputer kereta.',p:[0.42,0.98,0.35],dy:1,n:UP,th:1.4,ph:1.0,r:1.6},
+    {id:'ecu',t:'ECU enjin',d:'Otak enjin. Kami semak data masa nyata dan rekod kesalahan yang disimpannya.',p:[0.95,0.62,-0.4],n:UP,th:1.0,ph:0.95,r:1.7},
+    {id:'o2',t:'Sensor oksigen',d:'Sensor ini menentukan campuran minyak dan udara. Yang rosak boleh menaikkan penggunaan minyak.',p:[1.1,0.36,0.3],n:SIDE,th:1.4,ph:1.25,r:1.7},
+    {id:'coil',t:'Gegelung pencucuh',d:'Jika enjin bergetar atau hilang tenaga, gegelung diuji satu per satu.',p:[1.4,0.97,-0.3],n:UP,th:1.0,ph:0.85,r:1.6}
+  ],
+  brek:[
+    {id:'disc',t:'Cakera brek',d:'Ketebalan dan kerataan diukur. Cakera yang nipis atau bengkok dilarik atau diganti.',p:[1.35,0.46,0.66],n:SIDE,th:1.45,ph:1.4,r:1.5},
+    {id:'cal',t:'Kaliper dan pad',d:'Pad dikeluarkan dan ditunjukkan kepada anda. Kaliper dibersihkan dan digris.',p:[1.45,0.5,0.66],n:SIDE,th:1.4,ph:1.3,r:1.4},
+    {id:'hose',t:'Hos dan minyak brek',d:'Hos diperiksa untuk retak atau bocor. Minyak brek ditukar mengikut jadual.',p:[1.5,0.74,0.58],n:SIDE,th:1.4,ph:1.2,r:1.6},
+    {id:'rim',t:'Rim dan nat roda',d:'Roda ditanggalkan untuk kerja brek, dan nat dikancing semula ikut daya yang betul.',p:[1.35,0.36,0.86],n:SIDE,th:1.5,ph:1.4,r:1.7}
+  ],
+  tayar:[
+    {id:'tread',t:'Tapak tayar',d:'Kedalaman tapak diukur. Kami juga cari retak, benjol dan haus tidak sekata.',p:[-1.35,0.735,0.72],n:UP,th:1.75,ph:1.0,r:1.6},
+    {id:'rim2',t:'Rim',d:'Diperiksa untuk kemik atau bengkok yang menyebabkan getaran pada stereng.',p:[-1.35,0.52,0.86],n:SIDE,th:1.75,ph:1.4,r:1.6},
+    {id:'bal',t:'Pemberat imbangan',d:'Pemberat kecil dilekatkan pada rim supaya roda berputar rata tanpa bergetar.',p:[-1.16,0.24,0.82],n:SIDE,th:1.6,ph:1.4,r:1.3},
+    {id:'valve',t:'Injap tayar',d:'Tekanan angin disemak dan injap diuji untuk kebocoran perlahan.',p:[-1.21,0.56,0.83],n:SIDE,th:1.6,ph:1.4,r:1.3},
+    {id:'align',t:'Penjajaran roda',d:'Sudut keempat-empat roda diukur dan dilaraskan supaya kereta tidak tarik ke sisi.',p:[0,0.36,0.97],n:SIDE,th:1.57,ph:1.3,r:5.2}
+  ]
+};
+var hsBox=document.getElementById('hotspots'), infoEl=document.getElementById('info');
+KEYS.forEach(function(k){PARTS[k].forEach(function(pt){
+  pt.svc=k;
+  var b=document.createElement('button'); b.type='button'; b.className='sp'; b.hidden=true; b.setAttribute('aria-label',pt.t);
+  b.innerHTML='<span class="dot"></span><span class="lbl">'+pt.t+'</span>';
+  hsBox.appendChild(b); pt.el=b; PART_LIST.push(pt);
+  b.addEventListener('click',function(){selectPart(pt);});
+});});
+function selectPart(pt){
+  curPart=(pt&&pt!==curPart)?pt:null;
+  PART_LIST.forEach(function(x){x.el.classList.toggle('on',x===curPart);});
+  if(curPart){infoEl.hidden=false;infoEl.querySelector('h3').textContent=curPart.t;infoEl.querySelector('p').textContent=curPart.d;}
+  else infoEl.hidden=true;
+  hideHint(); onChange();
+}
+var onChange=function(){};
+function select(k,fromList){
+  selected=(k&&k!==selected)?k:null;
+  KEYS.forEach(function(key){
+    var on=key===selected, li=list.querySelector('li[data-k="'+key+'"]');
+    li.classList.toggle('on',on);
+    li.querySelector('.row').setAttribute('aria-expanded',on?'true':'false');
+    li.querySelector('.more').hidden=!on;
+    hs[key].classList.toggle('on',on);
+    hs[key].classList.toggle('dim',!!selected&&!on);
+  });
+  if(selected&&fromList&&window.innerWidth<=980){
+    var r=stage.getBoundingClientRect();
+    if(r.top<0||r.bottom>window.innerHeight){stage.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'});}
+  }
+  curPart=null; infoEl.hidden=true;
+  PART_LIST.forEach(function(pt){pt.el.hidden=pt.svc!==selected;pt.el.classList.remove('on');});
+  hideHint();
+  onChange();
+}
+var hint=document.getElementById('hint');
+function hideHint(){hint.classList.add('gone');}
+var xBtn=document.getElementById('xrayBtn');
+xBtn.addEventListener('click',function(){xray=!xray;xBtn.setAttribute('aria-pressed',xray?'true':'false');hideHint();});
+document.getElementById('zin').addEventListener('click',function(){zoomBy(0.78);});
+document.getElementById('zout').addEventListener('click',function(){zoomBy(1.28);});
+document.querySelectorAll('.types button').forEach(function(b){b.addEventListener('click',function(){
+  carType=b.dataset.type; typeChosen=true;
+  document.querySelectorAll('.types button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  refreshLinks(); hideHint(); changeType(carType);
+});});
+document.getElementById('resetBtn').addEventListener('click',function(){xray=false;xBtn.setAttribute('aria-pressed','false');select(null);});
+
+
+/* ---------- cerita skrol ---------- */
+var mode='story', storyT=0, storySel=null;
+var stickEl=document.getElementById('storyStick'), storyEl=document.getElementById('story');
+(function(){
+  var root=document.documentElement;
+  document.querySelectorAll('.split').forEach(function(el){
+    var i=0; el.innerHTML=el.textContent.trim().split(/\s+/).map(function(w){return '<span class="w"><span style="--i:'+(i++)+'">'+w+'</span></span>';}).join(' ');
+  });
+  document.querySelectorAll('.steps li,.hours,.addr,.sec h2,.sec .sub').forEach(function(el){el.classList.add('rv');});
+  root.classList.add('js');
+  var panels=[].slice.call(document.querySelectorAll('.panel')), N=panels.length;
+  var rail=document.getElementById('rail'), bar=document.getElementById('prog'), track=document.getElementById('track');
+  var SEL=[null,'servis','diag','brek','tayar',null], cur=-1, tick=false, rmo=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var dots=panels.map(function(el,i){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Pergi ke bahagian '+(i+1)+' daripada '+N);
+    b.addEventListener('click',function(){var r=storyEl.getBoundingClientRect();window.scrollTo({top:window.scrollY+r.top+(r.height-window.innerHeight)*i/(N-1),behavior:rmo.matches?'auto':'smooth'});});
+    rail.appendChild(b); return b;
+  });
+  function update(){
+    tick=false;
+    var vh=window.innerHeight, r=storyEl.getBoundingClientRect(), travel=Math.max(1,r.height-vh);
+    var p=Math.min(1,Math.max(0,-r.top/travel)), t=p*(N-1), idx=Math.round(t);
+    storyT=p; mode=r.bottom>vh*0.5?'story':'explore'; storySel=SEL[idx];
+    if(idx!==cur){
+      cur=idx;
+      panels.forEach(function(el,i){el.classList.toggle('on',i===idx);});
+      dots.forEach(function(d,i){d.classList.toggle('on',i===idx);});
+    }
+    panels.forEach(function(el,i){el.style.setProperty('--d',(t-i).toFixed(3));});
+    bar.style.transform='scaleX('+p.toFixed(4)+')';
+    if(track&&!rmo.matches){var w=track.scrollWidth/2;track.style.transform='translate3d('+(-((window.scrollY*0.4)%w)).toFixed(1)+'px,0,0)';}
+  }
+  function onScroll(){if(!tick){tick=true;requestAnimationFrame(update);}}
+  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll);
+  requestAnimationFrame(function(){requestAnimationFrame(update);});
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.15});
+    rv.forEach(function(el,i){el.style.transitionDelay=((i%4)*90)+'ms';io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('in');});
+})();
+
+/* ---------- 3D ---------- */
+try{ init3D(); }catch(err){ console.warn('3D tidak tersedia',err); stage.classList.add('nogl'); }
+
+function init3D(){
+  if(!window.THREE) throw new Error('Three.js tidak dimuatkan');
+  var THREE=window.THREE;
+  function eff(){return mode==='story'?storySel:selected;}
+  var host=(mode==='story'&&stickEl)?stickEl:stage, lastMode=mode;
+  host.insertBefore(canvas,host.firstChild); canvas.style.pointerEvents=mode==='story'?'none':'';
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.05;
+  renderer.setClearColor(0x000000,0);
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(34,1,0.1,80);
+
+  /* persekitaran untuk pantulan */
+  var pm=new THREE.PMREMGenerator(renderer), env=new THREE.Scene();
+  var dome=new THREE.Mesh(new THREE.SphereGeometry(20,32,16),new THREE.MeshBasicMaterial({side:THREE.BackSide,vertexColors:true}));
+  var dp=dome.geometry.attributes.position, dc=[];
+  for(var i=0;i<dp.count;i++){var t=(dp.getY(i)/20+1)/2;dc.push(0.01+0.09*t,0.03+0.18*t,0.07+0.30*t);}
+  dome.geometry.setAttribute('color',new THREE.Float32BufferAttribute(dc,3));
+  env.add(dome);
+  function softbox(w,h,d,x,y,z,col,k){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(col).multiplyScalar(k)}));m.position.set(x,y,z);env.add(m);}
+  softbox(9,0.4,3,0,9,0,0xffffff,5);
+  softbox(0.4,4,8,-9,3,0,0xffffff,3);
+  softbox(0.4,4,8,9,3,0,0xff7a2f,3.5);
+  softbox(8,3,0.4,0,3,-9,0x6ea8ff,2.5);
+  scene.environment=pm.fromScene(env,0.03).texture;
+  var key=new THREE.DirectionalLight(0xffffff,0.7); key.position.set(3,6,4); scene.add(key);
+  var rim=new THREE.DirectionalLight(0xff7a2f,1.1); rim.position.set(-4,3,-3); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0x6f8fbf,0.25));
+
+  /* bahan */
+  var bodyMat=new THREE.MeshPhysicalMaterial({color:0xdfe6ee,metalness:0.7,roughness:0.28,clearcoat:1,clearcoatRoughness:0.1,transparent:true});
+  var glassMat=new THREE.MeshPhysicalMaterial({color:0x0b1624,metalness:0.9,roughness:0.08,transparent:true,opacity:0.9});
+  var darkMat=new THREE.MeshStandardMaterial({color:0x0a0f18,metalness:0.3,roughness:0.8});
+  var tyreMat=new THREE.MeshStandardMaterial({color:0x14181f,roughness:0.9,metalness:0});
+  var rimMat=new THREE.MeshStandardMaterial({color:0xbfc8d6,metalness:0.9,roughness:0.28,emissive:new THREE.Color(0x4fd1ff),emissiveIntensity:0});
+  var discMat=new THREE.MeshStandardMaterial({color:0x8d96a3,metalness:0.95,roughness:0.32,emissive:new THREE.Color(0xff7a2f),emissiveIntensity:0});
+  var caliperMat=new THREE.MeshStandardMaterial({color:0xff7a2f,metalness:0.3,roughness:0.45});
+  var engMats=[];
+  function eng(c){var m=new THREE.MeshStandardMaterial({color:c,metalness:0.8,roughness:0.4,emissive:new THREE.Color(0xff7a2f),emissiveIntensity:0});engMats.push(m);return m;}
+  var ecuMat=new THREE.MeshStandardMaterial({color:0x0d2233,emissive:new THREE.Color(0x4fd1ff),emissiveIntensity:0.5,metalness:0.2,roughness:0.5});
+  var beamMat=new THREE.MeshBasicMaterial({color:0x4fd1ff,transparent:true,opacity:0});
+
+  var car=new THREE.Group(); scene.add(car);
+  function add(parent,geo,mat,x,y,z){var m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);return m;}
+
+  /* jenis kereta: sedan, SUV, MPV (jarak roda sama, badan berbeza) */
+  var A=0.30, rc=0.58, wy=0.36, ang=0.1036, dx=0.577, WX=1.35, WZ=0.72;
+  var TYPES={
+    sedan:{hy:0.84,by:0.95,bb:0.97,ty:0.98,te:0.86,idleY:0.55,cab:{bx:0.78,rfx:0.08,rfy:1.38,rrx:-0.85,rry:1.40,ex:-1.58,c1:[0.6,1.12,0.32,1.3],c2:[-1.25,1.34,-1.42,1.1]}},
+    suv:{hy:0.98,by:1.12,bb:1.14,ty:1.14,te:1.02,idleY:0.72,cab:{bx:0.8,rfx:0.25,rfy:1.62,rrx:-1.5,rry:1.64,ex:-1.82,c1:[0.7,1.3,0.45,1.5],c2:[-1.72,1.62,-1.8,1.35]}},
+    mpv:{hy:0.88,by:1.0,bb:1.05,ty:1.05,te:0.95,idleY:0.68,cab:{bx:0.85,rfx:0.2,rfy:1.55,rrx:-1.6,rry:1.58,ex:-1.95,c1:[0.75,1.2,0.45,1.45],c2:[-1.8,1.56,-1.9,1.3]}}
+  };
+  function lowerShape(p){
+    var s=new THREE.Shape();
+    s.moveTo(-2.05,0.34);
+    s.lineTo(-WX-dx,A);
+    s.absarc(-WX,wy,rc,Math.PI+ang,-ang,true);
+    s.lineTo(WX-dx,A);
+    s.absarc(WX,wy,rc,Math.PI+ang,-ang,true);
+    s.lineTo(2.05,0.34);
+    s.lineTo(2.12,0.58);
+    s.quadraticCurveTo(2.15,p.hy-0.06,1.95,p.hy);
+    s.bezierCurveTo(1.5,p.hy+0.06,1.0,p.by-0.02,0.72,p.by);
+    s.lineTo(-1.5,p.bb);
+    s.bezierCurveTo(-1.85,p.ty+0.01,-2.05,p.ty-0.02,-2.1,p.te);
+    s.quadraticCurveTo(-2.14,p.te-0.2,-2.05,0.34);
+    return s;
+  }
+  function cabShape(p){
+    var c=p.cab,y0=p.by-0.05,s=new THREE.Shape();
+    s.moveTo(c.bx,y0);
+    s.bezierCurveTo(c.c1[0],c.c1[1],c.c1[2],c.c1[3],c.rfx,c.rfy);
+    s.lineTo(c.rrx,c.rry);
+    s.bezierCurveTo(c.c2[0],c.c2[1],c.c2[2],c.c2[3],c.ex,y0);
+    s.lineTo(c.bx,y0);
+    return s;
+  }
+  var edgeMat=new THREE.LineBasicMaterial({color:0x4fd1ff,transparent:true,opacity:0});
+  var body=new THREE.Mesh(new THREE.BufferGeometry(),bodyMat); body.renderOrder=1; car.add(body);
+  var bodyEdges=new THREE.LineSegments(new THREE.BufferGeometry(),edgeMat); body.add(bodyEdges);
+  var cab=new THREE.Mesh(new THREE.BufferGeometry(),glassMat); cab.renderOrder=2; car.add(cab);
+  var cabEdges=new THREE.LineSegments(new THREE.BufferGeometry(),edgeMat); cab.add(cabEdges);
+  var roof=add(car,new THREE.BoxGeometry(1.02,0.04,1.2),bodyMat,-0.4,1.455,0); roof.renderOrder=1;
+
+  /* lekuk roda gelap */
+  var wellMat=new THREE.MeshStandardMaterial({color:0x0a0f18,metalness:0.3,roughness:0.8,transparent:true});
+  [-WX,WX].forEach(function(x){
+    var f=new THREE.Shape(); f.absarc(x,wy,rc-0.02,Math.PI+ang,-ang,true); f.lineTo(x-dx,A);
+    var fg=new THREE.ExtrudeGeometry(f,{depth:1.4,bevelEnabled:false,curveSegments:24}); fg.translate(0,0,-0.7);
+    car.add(new THREE.Mesh(fg,wellMat));
+  });
+
+  /* butiran badan: lampu, grille, cermin, garis pintu */
+  var details=new THREE.Group(); car.add(details);
+  var headMat=new THREE.MeshStandardMaterial({color:0xfff3d6,emissive:new THREE.Color(0xfff3d6),emissiveIntensity:1.6});
+  var tailMat=new THREE.MeshStandardMaterial({color:0xff2a2a,emissive:new THREE.Color(0xff2a2a),emissiveIntensity:1.4});
+  var heads=[],tails=[],mirrors=[],seams=[];
+  [-0.55,0.55].forEach(function(z){
+    heads.push(add(details,new THREE.BoxGeometry(0.06,0.07,0.3),headMat,2.12,0.72,z));
+    tails.push(add(details,new THREE.BoxGeometry(0.05,0.06,0.3),tailMat,-2.1,0.8,z));
+    mirrors.push(add(car,new THREE.BoxGeometry(0.14,0.08,0.07),bodyMat,0.6,1.03,z>0?0.86:-0.86));
+  });
+  add(details,new THREE.BoxGeometry(0.04,0.15,0.7),darkMat,2.15,0.52,0);
+  [0.752,-0.752].forEach(function(z){
+    [0.55,-0.25,-1.0].forEach(function(x){seams.push(add(details,new THREE.BoxGeometry(0.012,1,0.01),darkMat,x,0.64,z));});
+    add(details,new THREE.BoxGeometry(2.6,0.012,0.01),darkMat,-0.3,0.56,z);
+  });
+
+  /* dalaman kabin (naik turun ikut jenis kereta) */
+  var I=new THREE.Group(); car.add(I);
+  add(I,new THREE.BoxGeometry(0.3,0.14,1.1),darkMat,0.5,1.03,0);
+  [-0.32,0.32].forEach(function(z){
+    add(I,new THREE.BoxGeometry(0.5,0.12,0.45),darkMat,-0.1,1.03,z);
+    add(I,new THREE.BoxGeometry(0.1,0.5,0.45),darkMat,-0.42,1.25,z);
+    add(I,new THREE.BoxGeometry(0.5,0.12,0.45),darkMat,-0.95,1.03,z);
+    add(I,new THREE.BoxGeometry(0.1,0.5,0.45),darkMat,-1.27,1.25,z);
+  });
+  var sw=add(I,new THREE.TorusGeometry(0.11,0.014,8,24),darkMat,0.34,1.18,0.32); sw.rotation.y=Math.PI/2;
+  add(I,new THREE.BoxGeometry(0.12,0.04,0.2),ecuMat,0.52,1.12,0.25);
+
+  var curType='sedan';
+  function applyType(name){
+    var p=TYPES[name], c=p.cab; curType=name;
+    body.geometry.dispose(); bodyEdges.geometry.dispose(); cab.geometry.dispose(); cabEdges.geometry.dispose();
+    var bg=new THREE.ExtrudeGeometry(lowerShape(p),{depth:1.5,bevelEnabled:true,bevelThickness:0.12,bevelSize:0.1,bevelSegments:5,curveSegments:32});
+    bg.translate(0,0,-0.75); body.geometry=bg; bodyEdges.geometry=new THREE.EdgesGeometry(bg,28);
+    var cg=new THREE.ExtrudeGeometry(cabShape(p),{depth:1.2,bevelEnabled:true,bevelThickness:0.05,bevelSize:0.05,bevelSegments:3,curveSegments:24});
+    cg.translate(0,0,-0.6); cab.geometry=cg; cabEdges.geometry=new THREE.EdgesGeometry(cg,28);
+    roof.position.set((c.rfx+c.rrx)/2,Math.max(c.rfy,c.rry)+0.055,0);
+    roof.scale.x=(c.rfx-c.rrx+0.09)/1.02;
+    I.position.y=p.by-0.95;
+    heads.forEach(function(m){m.position.y=p.hy-0.12;});
+    tails.forEach(function(m){m.position.y=p.ty-0.18;});
+    mirrors.forEach(function(m){m.position.set(c.bx-0.18,p.by+0.08,m.position.z);});
+    seams.forEach(function(m){var h=p.bb-0.37;m.scale.y=h;m.position.y=0.34+h/2;});
+    P.idle.t[1]=p.idleY; P.out.t[1]=p.idleY; P.servis.t[1]=p.hy-0.14; P.diag.t[1]=p.by+0.05;
+    spots[0].p.y=p.hy+0.18; spots[1].p.y=p.by+0.23;
+    placeParts();
+  }
+
+  /* enjin (inline-4, melintang) terperinci */
+  var E=new THREE.Group(); car.add(E);
+  var steel=new THREE.MeshStandardMaterial({color:0x9aa4b3,metalness:0.95,roughness:0.35});
+  var rubber=new THREE.MeshStandardMaterial({color:0x0a0d12,roughness:0.9});
+  add(E,new THREE.BoxGeometry(0.55,0.36,0.85),eng(0x51617a),1.4,0.56,0);
+  add(E,new THREE.BoxGeometry(0.4,0.12,0.5),eng(0x3a475c),1.4,0.34,0);
+  add(E,new THREE.BoxGeometry(0.5,0.14,0.82),eng(0x7a8aa3),1.4,0.8,0);
+  add(E,new THREE.BoxGeometry(0.4,0.04,0.6),eng(0x2a3445),1.4,0.89,0);
+  [-0.3,-0.1,0.1,0.3].forEach(function(z){
+    add(E,new THREE.CylinderGeometry(0.035,0.035,0.2,10),eng(0x8ea0b8),1.12,0.82,z);
+    add(E,new THREE.BoxGeometry(0.05,0.08,0.05),eng(0x3a475c),1.4,0.95,z);
+    var ex=add(E,new THREE.CylinderGeometry(0.02,0.02,0.2,8),eng(0x4a3a30),1.12,0.4,z); ex.rotation.z=Math.PI/2;
+  });
+  var pl=add(E,new THREE.CylinderGeometry(0.06,0.06,0.8,14),eng(0x8ea0b8),1.0,0.88,0); pl.rotation.x=Math.PI/2;
+  var pu=add(E,new THREE.CylinderGeometry(0.13,0.13,0.05,24),eng(0x2a3445),1.4,0.56,0.46); pu.rotation.x=Math.PI/2;
+  add(E,new THREE.TorusGeometry(0.14,0.012,8,32),rubber,1.4,0.56,0.49);
+  add(E,new THREE.CylinderGeometry(0.055,0.055,0.16,16),eng(0xff7a2f),1.7,0.5,-0.2);
+  add(E,new THREE.CylinderGeometry(0.04,0.04,0.03,16),eng(0xf2c14e),1.4,0.915,0.25);
+  var exm=add(E,new THREE.CylinderGeometry(0.04,0.04,0.75,12),eng(0x4a3a30),1.1,0.36,0); exm.rotation.x=Math.PI/2;
+  add(E,new THREE.BoxGeometry(0.05,0.05,0.05),ecuMat,1.1,0.36,0.3);
+  add(E,new THREE.BoxGeometry(0.14,0.07,0.2),ecuMat,0.95,0.62,-0.4);
+  add(E,new THREE.BoxGeometry(0.22,0.17,0.32),eng(0x37465c),0.95,0.7,0.5);
+  add(E,new THREE.BoxGeometry(0.22,0.2,0.3),eng(0x25314a),1.75,0.8,0.45);
+  add(E,new THREE.CylinderGeometry(0.014,0.014,0.04,8),new THREE.MeshStandardMaterial({color:0xd33}),1.7,0.92,0.55);
+  add(E,new THREE.CylinderGeometry(0.014,0.014,0.04,8),rubber,1.8,0.92,0.55);
+  add(E,new THREE.CylinderGeometry(0.07,0.07,0.18,16),eng(0x3b82c4),1.75,0.82,-0.5);
+  add(E,new THREE.BoxGeometry(0.05,0.4,0.8),eng(0x1a2434),1.93,0.58,0);
+  var fan=add(E,new THREE.TorusGeometry(0.2,0.012,8,32),eng(0x6c7a90),1.87,0.58,0); fan.rotation.y=Math.PI/2;
+  add(E,new THREE.CylinderGeometry(0.04,0.04,0.04,12),eng(0x6c7a90),1.87,0.58,0).rotation.z=Math.PI/2;
+
+  /* roda terperinci: tayar, rim, nat, cakera, kaliper, suspensi */
+  var wheels=[];
+  var treadMat=new THREE.MeshStandardMaterial({color:0x07090d,roughness:1});
+  var wallMat=new THREE.MeshStandardMaterial({color:0x3a4352,roughness:0.8});
+  var holeMat=new THREE.MeshStandardMaterial({color:0x1a1d22,roughness:0.9});
+  var hoseMat=new THREE.MeshStandardMaterial({color:0x14181f,roughness:0.8,emissive:new THREE.Color(0xff7a2f),emissiveIntensity:0});
+  [[WX,WZ],[WX,-WZ],[-WX,WZ],[-WX,-WZ]].forEach(function(p){
+    var s=p[1]>0?1:-1, PI=Math.PI;
+    var g=new THREE.Group(); g.position.set(p[0],wy,p[1]); car.add(g);
+    var spin=new THREE.Group(); g.add(spin); wheels.push(spin);
+    var tyre=add(spin,new THREE.TorusGeometry(0.28,0.095,16,36),tyreMat,0,0,0); tyre.scale.z=1.2;
+    [-0.05,0.05].forEach(function(zz){add(spin,new THREE.CylinderGeometry(0.368,0.368,0.012,48),treadMat,0,0,zz).rotation.x=PI/2;});
+    add(spin,new THREE.TorusGeometry(0.318,0.004,6,48),wallMat,0,0,s*0.105);
+    var barrel=add(spin,new THREE.CylinderGeometry(0.255,0.255,0.2,28,1,true),rimMat,0,0,0); barrel.rotation.x=PI/2; barrel.material.side=THREE.DoubleSide;
+    [-0.1,0.1].forEach(function(zz){add(spin,new THREE.TorusGeometry(0.255,0.022,10,32),rimMat,0,0,zz);});
+    for(var i=0;i<5;i++){
+      var piv=new THREE.Object3D(); piv.rotation.z=i*PI*2/5; spin.add(piv);
+      [-0.022,0.022].forEach(function(xx){add(piv,new THREE.BoxGeometry(0.028,0.23,0.03),rimMat,xx,0.13,s*0.08);});
+      var an=i*PI*2/5+PI/5;
+      add(spin,new THREE.CylinderGeometry(0.016,0.016,0.03,8),steel,Math.sin(an)*0.075,Math.cos(an)*0.075,s*0.115).rotation.x=PI/2;
+    }
+    add(spin,new THREE.CylinderGeometry(0.05,0.05,0.04,24),rimMat,0,0,s*0.1).rotation.x=PI/2;
+    add(spin,new THREE.TorusGeometry(0.035,0.005,6,24),caliperMat,0,0,s*0.122);
+    add(spin,new THREE.CylinderGeometry(0.012,0.012,0.05,8),steel,0.14,0.2,s*0.105).rotation.x=PI/2;
+    [[0.19,-0.12,-0.55],[-0.19,-0.12,0.55]].forEach(function(w){var wb=add(spin,new THREE.BoxGeometry(0.045,0.018,0.02),steel,w[0],w[1],s*0.095); wb.rotation.z=w[2];});
+    var dz=-s*0.06;
+    add(spin,new THREE.CylinderGeometry(0.205,0.205,0.028,48),discMat,0,0,dz).rotation.x=PI/2;
+    add(spin,new THREE.TorusGeometry(0.205,0.012,8,48),discMat,0,0,dz);
+    add(spin,new THREE.CylinderGeometry(0.095,0.095,0.05,24),steel,0,0,dz+s*0.03).rotation.x=PI/2;
+    for(var j=0;j<14;j++){var aj=j*PI*2/14; add(spin,new THREE.CylinderGeometry(0.011,0.011,0.034,10),holeMat,Math.sin(aj)*0.15,Math.cos(aj)*0.15,dz).rotation.x=PI/2;}
+    add(g,new THREE.BoxGeometry(0.14,0.12,0.12),caliperMat,0.1,0.14,dz);
+    add(g,new THREE.BoxGeometry(0.09,0.07,0.01),rubber,0.1,0.14,dz+s*0.04);
+    [0.06,0.14].forEach(function(bx){add(g,new THREE.CylinderGeometry(0.014,0.014,0.03,8),steel,bx,0.21,dz+s*0.03).rotation.x=PI/2;});
+    add(g,new THREE.CylinderGeometry(0.025,0.025,0.5,12),steel,0,0.36,-s*0.17);
+    for(var q=0;q<7;q++){add(g,new THREE.TorusGeometry(0.055,0.011,8,16),caliperMat,0,0.14+q*0.055,-s*0.17).rotation.x=PI/2;}
+    add(g,new THREE.BoxGeometry(0.04,0.03,0.6),steel,0,-0.09,-s*0.4);
+  });
+  var hose=add(car,new THREE.CylinderGeometry(0.014,0.014,0.4,8),hoseMat,1.5,0.74,0.58); hose.rotation.z=0.18;
+
+  /* garis penjajaran (untuk Tayar dan Penjajaran) */
+  var beams=new THREE.Group(); car.add(beams); beams.visible=false;
+  [0.97,-0.97].forEach(function(z){add(beams,new THREE.BoxGeometry(2.9,0.012,0.012),beamMat,0,wy,z);});
+
+  /* lantai turntable */
+  var floor=new THREE.Mesh(new THREE.CircleGeometry(4.4,72),new THREE.MeshStandardMaterial({color:0x0c1829,metalness:0.6,roughness:0.5}));
+  floor.rotation.x=-Math.PI/2; scene.add(floor);
+  [2.9,3.7].forEach(function(r,i){
+    var ring=new THREE.Mesh(new THREE.RingGeometry(r-0.012,r+0.012,128),new THREE.MeshBasicMaterial({color:0xff7a2f,transparent:true,opacity:i?0.6:0.25}));
+    ring.rotation.x=-Math.PI/2; ring.position.y=0.003; scene.add(ring);
+  });
+  var tk=[]; for(var d=0;d<360;d+=5){var a=d*Math.PI/180,long=d%30===0,r0=3.85,r1=long?4.12:3.98;tk.push(Math.cos(a)*r0,0.004,Math.sin(a)*r0,Math.cos(a)*r1,0.004,Math.sin(a)*r1);}
+  var tg=new THREE.BufferGeometry(); tg.setAttribute('position',new THREE.Float32BufferAttribute(tk,3));
+  scene.add(new THREE.LineSegments(tg,new THREE.LineBasicMaterial({color:0x6e86a6,transparent:true,opacity:0.8})));
+  var sc=document.createElement('canvas'); sc.width=sc.height=128; var sx=sc.getContext('2d');
+  var gr=sx.createRadialGradient(64,64,4,64,64,64); gr.addColorStop(0,'rgba(0,0,0,0.7)'); gr.addColorStop(1,'rgba(0,0,0,0)'); sx.fillStyle=gr; sx.fillRect(0,0,128,128);
+  var shadow=new THREE.Mesh(new THREE.PlaneGeometry(6.4,3.3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
+  shadow.rotation.x=-Math.PI/2; shadow.position.y=0.006; scene.add(shadow);
+
+  /* kamera */
+  var P={
+    idle:{phi:1.2,r:7.6,t:[0,0.55,0]},
+    servis:{theta:0.95,phi:0.9,r:3.9,t:[1.3,0.7,0]},
+    diag:{theta:1.25,phi:1.1,r:4.0,t:[0.45,1.0,0]},
+    brek:{theta:1.35,phi:1.38,r:2.9,t:[1.35,0.38,0.8]},
+    tayar:{theta:1.75,phi:1.38,r:2.9,t:[-1.35,0.38,0.8]},
+    out:{theta:2.6,phi:1.15,r:8.6,t:[0,0.55,0]}
+  };
+  var cam={theta:0.65,phi:1.2,r:8,tx:0,ty:0.55,tz:0}, goal={theta:0.65,phi:1.2,r:8,tx:0,ty:0.55,tz:0};
+  var W=1,H=1;
+  function fit(idle){var f=Math.min(1.7,Math.max(1,1.3/(W/H))); return idle?f:Math.pow(f,0.5);}
+  function wrap(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;}
+  var KS=['idle','servis','diag','brek','tayar','out'], SH=[0.2,0.2,-0.2,0.2,-0.2,0], shiftT=0.2, shiftC=0.2;
+  function poseOf(i){var k=KS[i],q=P[k];return {th:k==='idle'?0.65:q.theta,phi:q.phi,r:q.r*fit(k==='idle'||k==='out'),tx:q.t[0],ty:q.t[1],tz:q.t[2]};}
+  function setView(){
+    var p=P[eff()||'idle'];
+    if(curPart&&curPart.wp){
+      var q=curPart;
+      goal.theta=cam.theta+wrap(q.th-cam.theta); goal.phi=q.ph; goal.r=q.r*fit(false);
+      goal.tx=q.wp.x; goal.ty=q.wp.y; goal.tz=q.wp.z; return;
+    }
+    if(p.theta!==undefined) goal.theta=cam.theta+wrap(p.theta-cam.theta);
+    goal.phi=p.phi; goal.r=p.r*fit(!eff()); goal.tx=p.t[0]; goal.ty=p.t[1]; goal.tz=p.t[2];
+  }
+  var lastTouch=-1e9;
+  var T={engine:0,ecu:0,brake:0,rim:0,beam:0,body:1}, C={engine:0,ecu:0,brake:0,rim:0,beam:0,body:1};
+  onChange=function(){
+    lastTouch=performance.now();
+    setView();
+    engMats.forEach(function(m){m.emissive.set(eff()==='diag'?0x4fd1ff:0xff7a2f);});
+  };
+  function targets(){
+    T.engine=eff()==='servis'?1:eff()==='diag'?0.5:0;
+    T.ecu=eff()==='diag'?1:0;
+    T.brake=eff()==='brek'?1:0;
+    T.rim=eff()==='tayar'?1:0;
+    T.beam=eff()==='tayar'?1:0;
+    T.body=(eff()||xray)?0.12:1;
+  }
+
+  function resize(){
+    W=Math.max(1,host.clientWidth); H=Math.max(1,host.clientHeight);
+    renderer.setSize(W,H,false); camera.aspect=W/H; camera.updateProjectionMatrix(); setView();
+    if(!ready){ready=true; cam.r=goal.r; }
+  }
+  var ready=false;
+  if(window.ResizeObserver){var ro=new ResizeObserver(resize);ro.observe(stage);if(stickEl)ro.observe(stickEl);} else {window.addEventListener('resize',resize);}
+  resize();
+
+  /* seret untuk putar, cubit untuk zoom */
+  var ptrs={}, pinch=0;
+  function pcount(){return Object.keys(ptrs).length;}
+  function pdist(){var a=Object.keys(ptrs).map(function(k){return ptrs[k];});return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}
+  canvas.addEventListener('pointerdown',function(e){
+    ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+    try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+    if(pcount()===2) pinch=pdist();
+    lastTouch=performance.now(); hideHint();
+  });
+  canvas.addEventListener('pointermove',function(e){
+    var q=ptrs[e.pointerId]; if(!q) return;
+    if(pcount()===2){
+      q.x=e.clientX; q.y=e.clientY; var d=pdist();
+      if(pinch>0&&d>0) goal.r=Math.min(11,Math.max(1,goal.r*pinch/d));
+      pinch=d;
+    } else {
+      goal.theta-=(e.clientX-q.x)*0.007;
+      goal.phi=Math.min(1.5,Math.max(0.4,goal.phi-(e.clientY-q.y)*0.005));
+      q.x=e.clientX; q.y=e.clientY;
+    }
+    lastTouch=performance.now();
+  });
+  function endP(e){delete ptrs[e.pointerId];pinch=0;lastTouch=performance.now();}
+  canvas.addEventListener('pointerup',endP); canvas.addEventListener('pointercancel',endP);
+  zoomBy=function(f){goal.r=Math.min(11,Math.max(1,goal.r*f));lastTouch=performance.now();hideHint();};
+  canvas.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){goal.theta+=0.2;e.preventDefault();}
+    else if(e.key==='ArrowRight'){goal.theta-=0.2;e.preventDefault();}
+    else if(e.key==='ArrowUp'){goal.phi=Math.max(0.4,goal.phi-0.1);e.preventDefault();}
+    else if(e.key==='ArrowDown'){goal.phi=Math.min(1.5,goal.phi+0.1);e.preventDefault();}
+    else if(e.key==='+'||e.key==='='){zoomBy(0.8);e.preventDefault();}
+    else if(e.key==='-'){zoomBy(1.25);e.preventDefault();}
+    lastTouch=performance.now(); hideHint();
+  });
+
+  /* titik panas */
+  var spots=[
+    {k:'servis',p:new THREE.Vector3(1.3,1.02,0),n:new THREE.Vector3(0,1,0)},
+    {k:'diag',p:new THREE.Vector3(0.5,1.18,0),n:new THREE.Vector3(0,1,0)},
+    {k:'brek',p:new THREE.Vector3(WX,0.36,0.98),n:new THREE.Vector3(0,0,1)},
+    {k:'tayar',p:new THREE.Vector3(-WX,0.36,0.98),n:new THREE.Vector3(0,0,1)}
+  ];
+  var v=new THREE.Vector3(), cp=new THREE.Vector3(), tv=new THREE.Vector3();
+  PART_LIST.forEach(function(pt){pt.wp=new THREE.Vector3();pt.nv=new THREE.Vector3(pt.n[0],pt.n[1],pt.n[2]);});
+  function placeParts(){PART_LIST.forEach(function(pt){pt.wp.set(pt.p[0],pt.p[1]+(pt.dy?I.position.y:0),pt.p[2]);});}
+  changeType=function(n){applyType(n);setView();lastTouch=performance.now();};
+  applyType('sedan'); setView(); cam.tx=goal.tx; cam.ty=goal.ty; cam.tz=goal.tz;
+
+  var vis=true, visS=true, visE=true;
+  if(window.IntersectionObserver){
+    new IntersectionObserver(function(en){visE=en[0].isIntersecting;vis=visS||visE;}).observe(stage);
+    if(storyEl) new IntersectionObserver(function(en){visS=en[0].isIntersecting;vis=visS||visE;}).observe(storyEl);
+  }
+  var last=performance.now(), lastEff=null;
+  function frame(now){
+    requestAnimationFrame(frame);
+    var dt=Math.min((now-last)/1000,0.05); last=now;
+    if(!vis||document.hidden) return;
+    var rm=reduce.matches, k=rm?1:1-Math.exp(-dt*5), k2=rm?1:1-Math.exp(-dt*6);
+    if(mode!==lastMode){
+      lastMode=mode; host=(mode==='story'&&stickEl)?stickEl:stage;
+      host.insertBefore(canvas,host.firstChild); canvas.style.pointerEvents=mode==='story'?'none':'';
+      if(mode==='explore') camera.clearViewOffset();
+      resize();
+    }
+    if(mode==='story'){
+      var tt=Math.min(KS.length-1.0001,Math.max(0,storyT*(KS.length-1))), ii=Math.floor(tt), ff=tt-ii; ff=ff*ff*(3-2*ff);
+      var pa=poseOf(ii), pb=poseOf(ii+1);
+      goal.theta=pa.th+(pb.th-pa.th)*ff; goal.phi=pa.phi+(pb.phi-pa.phi)*ff; goal.r=pa.r+(pb.r-pa.r)*ff;
+      goal.tx=pa.tx+(pb.tx-pa.tx)*ff; goal.ty=pa.ty+(pb.ty-pa.ty)*ff; goal.tz=pa.tz+(pb.tz-pa.tz)*ff;
+      shiftT=SH[ii]+(SH[ii+1]-SH[ii])*ff; shiftC+=(shiftT-shiftC)*k;
+      if(W>=820) camera.setViewOffset(W,H,-shiftC*W,0,W,H); else camera.clearViewOffset();
+    }
+
+    if(mode==='explore'&&!eff()&&!curPart&&!pcount()&&!rm&&now-lastTouch>2500) goal.theta+=dt*0.18;
+    cam.theta+=wrap(goal.theta-cam.theta)*k;
+    ['phi','r','tx','ty','tz'].forEach(function(n){cam[n]+=(goal[n]-cam[n])*k;});
+    var sp=Math.sin(cam.phi);
+    camera.position.set(cam.tx+cam.r*sp*Math.cos(cam.theta),cam.ty+cam.r*Math.cos(cam.phi),cam.tz+cam.r*sp*Math.sin(cam.theta));
+    camera.lookAt(cam.tx,cam.ty,cam.tz);
+
+    if(eff()!==lastEff){lastEff=eff();engMats.forEach(function(m){m.emissive.set(lastEff==='diag'?0x4fd1ff:0xff7a2f);});}
+    targets();
+    for(var n in T){C[n]+=(T[n]-C[n])*k2;}
+    bodyMat.opacity=C.body; bodyMat.depthWrite=C.body>0.9;
+    glassMat.opacity=0.12+0.78*((C.body-0.12)/0.88);
+    var xr=1-(C.body-0.12)/0.88;
+    edgeMat.opacity=0.65*xr; details.visible=C.body>0.5;
+    wellMat.opacity=Math.max(0.08,C.body); wellMat.depthWrite=C.body>0.9; hoseMat.emissiveIntensity=C.brake*1.2;
+    engMats.forEach(function(m){m.emissiveIntensity=C.engine*0.9;});
+    ecuMat.emissiveIntensity=0.5+C.ecu*2.2;
+    discMat.emissiveIntensity=C.brake*1.1;
+    rimMat.emissiveIntensity=C.rim*0.9;
+    beamMat.opacity=C.beam*0.9; beams.visible=C.beam>0.02;
+
+    if(eff()==='brek'||eff()==='tayar'){wheels.forEach(function(s){var tg=Math.round(s.rotation.z/(2*Math.PI))*2*Math.PI;s.rotation.z+=(tg-s.rotation.z)*k2;});}
+    else if(!rm){wheels.forEach(function(s){s.rotation.z-=dt*1.1;});}
+
+    cp.copy(camera.position);
+    if(mode==='explore')spots.forEach(function(sp2){
+      v.copy(sp2.p).project(camera);
+      var facing=cp.clone().sub(sp2.p).dot(sp2.n)>0&&v.z<1;
+      hs[sp2.k].style.transform='translate('+((v.x*0.5+0.5)*W).toFixed(1)+'px,'+((-v.y*0.5+0.5)*H).toFixed(1)+'px)';
+      hs[sp2.k].classList.toggle('off',!facing);
+    });
+    if(mode==='explore')PART_LIST.forEach(function(pt){
+      if(pt.el.hidden) return;
+      v.copy(pt.wp).project(camera);
+      var f=tv.copy(cp).sub(pt.wp).dot(pt.nv)>0&&v.z<1;
+      pt.el.style.transform='translate('+((v.x*0.5+0.5)*W).toFixed(1)+'px,'+((-v.y*0.5+0.5)*H).toFixed(1)+'px)';
+      pt.el.classList.toggle('off',!f);
+    });
+    renderer.render(scene,camera);
+  }
+  requestAnimationFrame(frame);
+}
+})();
+</script>
+</body>
+</html>
