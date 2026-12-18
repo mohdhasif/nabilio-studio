@@ -515,3 +515,41 @@
 }
 .model-scene[data-failed="true"]:not(:has(.model-fallback)) { display:none; }
 .model-intro-grid:has(> .model-scene[data-failed="true"]:not(:has(.model-fallback))) { grid-template-columns:1fr; }
+
+/* Torquevale — interactive material laboratory */
+.tv-hero-grid { display:grid; align-items:center; gap:2rem; }
+.tv-hero-grid > * { min-width:0; }
+@media(min-width:1024px){.tv-hero-grid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:2.75rem;}}
+.tv-lab { min-width:0; overflow:hidden; border:1px solid #3b4148; background:#111418; border-radius:5px; box-shadow:0 25px 65px #0006; }
+.tv-lab-header,.tv-lab-viewport-footer,.tv-lab-toolbar { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.tv-lab-header { padding:11px 14px; border-bottom:1px solid #34383d; font:600 10px/1.2 monospace; letter-spacing:.09em; color:#c0c9d0; }
+.tv-lab-header > div{display:flex;align-items:center;gap:7px}
+.tv-lab-led{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff5a1f;box-shadow:0 0 12px #ff5a1f;}
+.tv-lab-live{color:#ff8557;white-space:nowrap}
+.tv-lab-viewport { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:1.44; background:radial-gradient(ellipse at 50% 40%,#333b45 0%,#181d23 65%,#111418 100%); }
+.tv-lab-compact .tv-lab-viewport{aspect-ratio:1.8;}
+.tv-lab-canvas{position:absolute;inset:0;cursor:grab;touch-action:pan-y;outline-offset:-3px;}
+.tv-lab-canvas:active{cursor:grabbing}
+.tv-lab-canvas canvas{display:block;width:100%;height:100%}
+.tv-lab-part-title{position:absolute;top:15px;left:15px;display:flex;flex-direction:column;gap:3px;pointer-events:none;z-index:1;}
+.tv-lab-part-title span,.tv-lab-axis { font:10px/1.25 monospace;color:#99a5b0;letter-spacing:.05em; }
+.tv-lab-part-title strong { font:600 17px/1.1 var(--font-barlow-condensed),sans-serif;letter-spacing:.07em;color:#edf0f4;}
+.tv-lab-crosshair{position:absolute;inset:11px;pointer-events:none;border:1px solid #9cabb01c;}
+.tv-lab-axis{position:absolute;right:17px;top:15px;pointer-events:none}
+.tv-lab-viewport-footer{position:absolute;bottom:17px;left:15px;right:15px;pointer-events:none;font:600 11px/1.2 monospace;color:#ff8a5b;letter-spacing:.09em;}
+.tv-lab-loading{position:absolute;inset:0;display:grid;place-items:center;color:#c8d1d9;font-size:13px;pointer-events:none;}
+.tv-lab-toolbar{border-top:1px solid #33383f;padding:9px 12px;}
+.tv-lab-models,.tv-lab-rotation{display:flex;gap:5px;}
+.tv-lab-toolbar button{border:1px solid #424a52;padding:6px 10px;color:#b9c3cd;font-size:12px;min-height:34px;}
+.tv-lab-toolbar button[aria-pressed=true]{background:#ff5a1f;color:#141414;border-color:#ff5a1f;font-weight:700;}
+.tv-lab-toolbar button:hover:not(:disabled),.tv-lab-stages button:hover:not(:disabled){border-color:#ff5a1f;color:#ff8557;}
+.tv-lab-toolbar button[aria-pressed=true]:hover{color:#141414;}
+.tv-lab-toolbar button:disabled,.tv-lab-stages button:disabled{opacity:.45;cursor:not-allowed;}
+.tv-lab-scrub{padding:0 14px 9px;}
+.tv-lab-scrub input{width:100%;accent-color:#ff5a1f;height:18px;cursor:ew-resize;}
+.tv-lab-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#34383d;border-top:1px solid #34383d;border-bottom:1px solid #34383d;}
+.tv-lab-stages button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 4px;color:#aab3be;background:#15191e;font-size:11px;border-bottom:2px solid transparent;}
+.tv-lab-stages button[aria-pressed=true]{color:#ff8557;border-bottom-color:#ff5a1f;background:#25201f;}
+.tv-lab-caption{padding:11px 13px;color:#c0c9d1;font-size:11px;line-height:1.5;}
+.tv-lab-caption span{display:block;color:#858f9a;}
+@media(max-width:480px){.tv-lab-viewport,.tv-lab-compact .tv-lab-viewport{aspect-ratio:1.20;}.tv-lab-stages button{flex-direction:column;font-size:10px;}.tv-lab-header{font-size:9px;padding:10px;}.tv-lab-caption{font-size:10px;}}

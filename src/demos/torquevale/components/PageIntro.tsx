@@ -1,4 +1,4 @@
-import { ModelScene } from "@/components/interactive/ModelScene";
+import { LiquidWorkshop } from "./LiquidWorkshop";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { SectionTitle } from "./SectionTitle";
 
@@ -15,7 +15,7 @@ export function PageIntro({ kicker, title, description }: { kicker: string; titl
         <FadeIn>
           <SectionTitle as="h1" kicker={kicker} title={title} description={description} />
         </FadeIn>
-        <ModelScene kind="wheel" label="Interactive 3D illustration" className="model-compact model-dark" />
+        <LiquidWorkshop compact initialPart={kicker === "Services" ? "brake" : "engine"} />
       </div>
     </section>
   );
