@@ -10,6 +10,8 @@ import { Container } from "@/components/ui/Container";
 import { mainNav } from "@/config/site";
 import { cn } from "@/lib/utils";
 
+const roomHref: Record<string, string> = { "/": "#entrance", "/about": "#studio", "/services": "#services", "/portfolio": "#work", "/contact": "#contact" };
+
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -18,6 +20,7 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeRoom, setActiveRoom] = useState("#entrance");
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -29,11 +32,20 @@ export function Header() {
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (pathname !== "/") return;
+      let current = "#entrance";
+      const edge = window.innerWidth < 760 ? 75 : 85;
+      for (const chapter of document.querySelectorAll<HTMLElement>("[data-journey-chapter]")) {
+        if (chapter.getBoundingClientRect().top <= edge) current = `#${chapter.id}`;
+      }
+      setActiveRoom(current === "#process" ? "#work" : current);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -71,12 +83,12 @@ export function Header() {
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1">
               {mainNav.map((item) => {
-                const active = isActive(pathname, item.href);
+                const active = pathname === "/" ? activeRoom === roomHref[item.href] : isActive(pathname, item.href);
                 return (
                   <li key={item.href}>
                     <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
+                      href={pathname === "/" ? (roomHref[item.href] || item.href) : item.href}
+                      aria-current={active ? (pathname === "/" ? "location" : "page") : undefined}
                       className={cn(
                         "relative rounded-full px-4 py-2 font-display text-sm font-medium transition-colors duration-200",
                         "after:absolute after:inset-x-4 after:-bottom-0.5 after:h-px after:origin-left after:bg-gold after:transition-transform after:duration-300",
@@ -123,12 +135,12 @@ export function Header() {
           <nav aria-label="Mobile">
             <ul className="divide-y divide-navy-line">
               {mainNav.map((item) => {
-                const active = isActive(pathname, item.href);
+                const active = pathname === "/" ? activeRoom === roomHref[item.href] : isActive(pathname, item.href);
                 return (
                   <li key={item.href}>
                     <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
+                      href={pathname === "/" ? (roomHref[item.href] || item.href) : item.href}
+                      aria-current={active ? (pathname === "/" ? "location" : "page") : undefined}
                       onClick={() => setOpen(false)}
                       className={cn(
                         "flex items-center justify-between py-4 font-display text-xl font-semibold",
