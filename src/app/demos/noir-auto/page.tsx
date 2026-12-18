@@ -1,3 +1,4 @@
+import { ModelScene } from "@/components/interactive/ModelScene";
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
@@ -34,7 +35,7 @@ export default function NoirAutoHome() {
               rushing, no automatic brushes, no shortcuts.
             </p>
           </Reveal>
-          <WipeImage photo={photos.rinse} className="aspect-[4/3]" />
+          <ModelScene kind="car" label="Interactive 3D detailing concept car" className="model-dark" fallback={<WipeImage photo={photos.rinse} className="w-full aspect-[4/3]" />} />
         </div>
       </section>
 

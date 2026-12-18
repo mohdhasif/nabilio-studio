@@ -1,3 +1,4 @@
+import { ModelScene } from "@/components/interactive/ModelScene";
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import { Reveal } from "@/components/motion/Reveal";
@@ -51,12 +52,7 @@ export default function BaraBurgerHome() {
               </a>
             </div>
           </div>
-          <BurgerArt
-            id="hero"
-            variant={{ patties: 2 }}
-            title="Illustration of a double cheeseburger with lettuce and tomato"
-            className="mx-auto w-full max-w-lg animate-bb-bob drop-shadow-[0_40px_40px_rgba(0,0,0,0.55)]"
-          />
+          <ModelScene kind="burger" label="Interactive 3D double cheeseburger" className="model-dark" fallback={<BurgerArt id="hero" variant={{ patties: 2 }} title="Illustration of a double cheeseburger" className="w-full" />} />
         </div>
       </section>
 

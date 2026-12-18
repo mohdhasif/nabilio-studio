@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
+import { DepthInteractions } from "@/components/interactive/DepthInteractions";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -60,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>{children}<DepthInteractions /></MotionProvider>
       </body>
     </html>
   );

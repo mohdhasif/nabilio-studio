@@ -1,3 +1,4 @@
+import { ModelScene } from "@/components/interactive/ModelScene";
 import type { Metadata } from "next";
 import { ApproachSteps } from "@/demos/halaman/components/ApproachSteps";
 import { CountUp } from "@/demos/halaman/components/CountUp";
@@ -24,7 +25,7 @@ export default function HalamanHome() {
       <Marquee />
 
       <section aria-labelledby="hl-studio" className="mx-auto max-w-site px-5 py-20 sm:px-8 sm:py-32">
-        <h2 id="hl-studio" className="text-sm text-hl-muted">
+        <div className="model-intro-grid"><div><h2 id="hl-studio" className="text-sm text-hl-muted">
           The studio
         </h2>
         <ScrollRevealText
@@ -33,6 +34,7 @@ export default function HalamanHome() {
           to="#161513"
           className="mt-6 max-w-5xl text-[clamp(1.75rem,1.1rem+2.6vw,3.5rem)] leading-[1.12] font-medium tracking-[-0.03em]"
         />
+        </div><ModelScene kind="house" label="Interactive architectural concept model" /></div>
         <dl className="mt-16 grid gap-10 border-t border-hl-line pt-10 sm:grid-cols-3">
           {figures.map((f) => (
             <div key={f.label} className="flex flex-col-reverse justify-end gap-3">

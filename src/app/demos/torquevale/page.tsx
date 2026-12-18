@@ -1,3 +1,4 @@
+import { ModelScene } from "@/components/interactive/ModelScene";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ClipboardCheck, MessageCircle, ShieldCheck, Timer } from "lucide-react";
@@ -7,7 +8,6 @@ import { BASE, QUOTE_CTA, approach, autoServices, facilities } from "@/demos/tor
 import { AppointmentCta } from "@/demos/torquevale/components/AppointmentCta";
 import { HowItWorks } from "@/demos/torquevale/components/HowItWorks";
 import { IllustrativeNote } from "@/demos/torquevale/components/IllustrativeNote";
-import { RimGraphic } from "@/demos/torquevale/components/RimGraphic";
 import { SectionTitle } from "@/demos/torquevale/components/SectionTitle";
 import { WorkGallery } from "@/demos/torquevale/components/WorkGallery";
 import { TvButtonLink } from "@/demos/torquevale/components/TvButton";
@@ -37,11 +37,10 @@ export default function TorquevaleHome() {
             backgroundImage: "repeating-linear-gradient(115deg, #EEF0F2 0 1px, transparent 1px 22px)",
           }}
         />
-        <RimGraphic className="absolute top-1/2 -right-48 -z-10 size-[34rem] -translate-y-1/2 text-tv-muted opacity-25 sm:-right-24 lg:right-0 lg:size-[40rem] lg:opacity-100" />
         <div aria-hidden className="absolute bottom-0 left-0 -z-10 h-1 w-1/3 bg-tv-accent" />
 
-        <div className="mx-auto max-w-site px-5 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28 lg:pt-28 lg:pb-36">
-          <div className="max-w-2xl">
+        <div className="mx-auto max-w-site px-5 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28 lg:pt-24 lg:pb-28">
+          <div className="model-intro-grid"><div className="max-w-2xl">
             <FadeIn>
               <p className="font-tv-display text-sm font-semibold tracking-[0.3em] text-tv-accent uppercase">
                 Automotive service centre · Kuala Lumpur
@@ -73,6 +72,8 @@ export default function TorquevaleHome() {
                 Demo call to action — Torquevale is fictional and does not offer real quotations.
               </p>
             </FadeIn>
+          </div>
+          <ModelScene kind="wheel" label="Interactive 3D alloy wheel" className="model-dark" />
           </div>
 
           <FadeIn delay={0.32}>

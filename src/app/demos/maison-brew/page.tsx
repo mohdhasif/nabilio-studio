@@ -1,3 +1,4 @@
+import { ModelScene } from "@/components/interactive/ModelScene";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -52,7 +53,7 @@ export default function MaisonBrewHome() {
           </div>
           {/* Not animated: the hero photo is the largest element on load. */}
           <div className="relative">
-            <MbPhoto photo={photos.hero} priority className="aspect-[4/5] rounded-t-[12rem] rounded-b-3xl" />
+            <ModelScene kind="coffee" label="Interactive 3D cup of coffee" className="model-portrait" fallback={<MbPhoto photo={photos.hero} priority className="w-full aspect-[4/5] rounded-t-[12rem] rounded-b-3xl" />} />
             <div className="absolute -bottom-6 -left-4 hidden rounded-2xl bg-mb-paper px-5 py-4 shadow-[0_20px_40px_-24px_rgba(42,28,19,0.45)] sm:block">
               <p className="text-[0.6875rem] tracking-[0.2em] text-mb-muted uppercase">Open Tuesday – Sunday</p>
               <p className="mt-1 font-mb-serif text-lg">From 8:00 am</p>

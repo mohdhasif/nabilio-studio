@@ -1,5 +1,7 @@
 "use client";
 
+import { ModelScene } from "@/components/interactive/ModelScene";
+
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Check, ChevronLeft, ChevronRight, Plus, RotateCcw, ShoppingBag } from "lucide-react";
@@ -170,6 +172,7 @@ export function LookStudio() {
                 </h2>
                 <p className="text-xs text-bn-muted">{parts.length} pieces</p>
               </div>
+              <ModelScene kind="shirt" label="Interactive 3D garment colour preview" color={dressed.top.color} className="model-compact mt-3" />
               <ul className="mt-4 divide-y divide-bn-line">
                 {parts.map((p) => {
                   const g = dressed[p]!;
